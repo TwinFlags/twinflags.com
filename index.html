@@ -35,7 +35,7 @@ a{color:inherit;text-decoration:none}
 @keyframes tfMarq{to{transform:translateX(-50%)}}
 @keyframes tfZoom{from{transform:scale(.88) translateY(40px);opacity:.3}to{transform:none;opacity:1}}
 @supports (animation-timeline: view()){.tf-zoom{animation:tfZoom linear both;animation-timeline:view();animation-range:entry 0% cover 45%}}
-@media (max-width: 640px){.tf-celmark{height:40px !important}.tf-celfig{padding:20px 16px 150px !important}.tf-celphone{width:110px !important;right:12px !important;bottom:-28px !important}.tf-navlinks{display:none !important}.tf-objs{height:520px !important}.tf-pxl{left:0 !important;top:330px !important}.tf-pxr{right:0 !important;top:10px !important}.tf-pxl img,.tf-pxr img{width:100px !important;height:100px !important;border-radius:23px !important}}
+@media (max-width: 640px){.tf-frside{display:none !important}.tf-frmain{width:64% !important}.tf-celmark{height:40px !important}.tf-celfig{padding:20px 16px 150px !important}.tf-celphone{width:110px !important;right:12px !important;bottom:-28px !important}.tf-navlinks{display:none !important}.tf-objs{height:520px !important}.tf-pxl{left:0 !important;top:330px !important}.tf-pxr{right:0 !important;top:10px !important}.tf-pxl img,.tf-pxr img{width:100px !important;height:100px !important;border-radius:23px !important}}
 @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
 </style>
 <script src="/assets/tf.js"></script>
@@ -80,8 +80,8 @@ a{color:inherit;text-decoration:none}
 <div class="tf-in tf-objs" onMouseMove="{{onHeroMove}}" onMouseLeave="{{onHeroLeave}}" style="position: relative; width: 100%; max-width: 940px; height: 470px; margin-top: 56px; animation-delay: .35s">
 <div class="tf-pxl" style="{{pxLeft}}"><img src="/assets/cel-icon-triv.webp" alt="Celluloid app icon" style="position: relative; display: block; width: 190px; height: 190px; border-radius: 44px; box-shadow: 0 40px 70px -30px rgba(132,220,198,.45); animation: tfFloatA 7s ease-in-out infinite; z-index: 2"></div>
 <div style="{{pxMid}}"><div style="position: relative; width: 250px; animation: tfBob 6s ease-in-out infinite; z-index: 1">
-<div style="background: #1C1C22; border-radius: 46px; padding: 9px; box-shadow: 0 0 0 1px #34343C, 0 60px 100px -30px rgba(143,115,250,.5)">
-<img src="/assets/cel-iphone-editor.webp" alt="Celluloid screenplay editor on iPhone" style="display: block; width: 100%; border-radius: 38px">
+<div style="background: #1C1C22; border-radius: 17% / 7.8%; padding: 9px; box-shadow: 0 0 0 1px #34343C, 0 60px 100px -30px rgba(143,115,250,.5)">
+<img src="/assets/cel-iphone-editor.webp" alt="Celluloid screenplay editor on iPhone" style="display: block; width: 100%; border-radius: 14% / 6.4%">
 </div>
 </div></div>
 <div class="tf-pxr" style="{{pxRight}}"><img src="/assets/frm-icon-indigo.webp" alt="Frame app icon" style="position: relative; display: block; width: 190px; height: 190px; border-radius: 44px; box-shadow: 0 40px 70px -30px rgba(143,115,250,.55); animation: tfFloatB 8s ease-in-out infinite; z-index: 2"></div>
@@ -139,8 +139,8 @@ a{color:inherit;text-decoration:none}
 <img src="/assets/cel-mac-editor.webp" alt="Celluloid screenplay editor on Mac" style="{{macA}}">
 <img src="/assets/cel-mac-character.webp" alt="Celluloid character profile on Mac" style="{{macB}}">
 </div>
-<div class="tf-celphone" style="position: absolute; right: -14px; bottom: -36px; width: 150px; background: #1C1C22; border-radius: 30px; padding: 6px; box-shadow: 0 30px 50px -20px rgba(0,0,0,.5)">
-<div style="position: relative; border-radius: 25px; overflow: hidden; aspect-ratio: 600 / 1304">
+<div class="tf-celphone" style="position: absolute; right: -14px; bottom: -36px; width: 150px; background: #1C1C22; border-radius: 17% / 7.8%; padding: 6px; box-shadow: 0 30px 50px -20px rgba(0,0,0,.5)">
+<div style="position: relative; border-radius: 14% / 6.4%; overflow: hidden; aspect-ratio: 600 / 1304">
 <img src="/assets/cel-iphone-cover.webp" alt="Celluloid cover customization on iPhone" style="{{phoneA}}">
 <img src="/assets/cel-iphone-characters.webp" alt="Celluloid characters on iPhone" style="{{phoneB}}">
 </div>
@@ -155,18 +155,18 @@ a{color:inherit;text-decoration:none}
 <sc-for list="{{ frmViews }}" as="v" hint-placeholder-count="3"><button type="button" onClick="{{ v.pick }}" aria-pressed="{{ v.on }}" style="{{ v.style }}">{{ v.label }}</button></sc-for>
 </div>
 <div style="display: flex; align-items: flex-end; justify-content: center; gap: 18px; width: 100%">
-<div aria-hidden="true" style="width: 32%; max-width: 170px; background: #E7E7EC; border-radius: 30px; padding: 6px; transform: rotate(-5deg) translateY(16px); opacity: .9">
-<img src="/assets/frm-library.webp" alt="" style="display: block; width: 100%; border-radius: 25px">
+<div class="tf-frside" aria-hidden="true" style="width: 32%; max-width: 170px; background: #E7E7EC; border-radius: 17% / 7.8%; padding: 6px; transform: rotate(-5deg) translateY(16px); opacity: .9">
+<img src="/assets/frm-library.webp" alt="" style="display: block; width: 100%; border-radius: 14% / 6.4%">
 </div>
-<div style="width: 46%; max-width: 250px; background: #1C1C22; border-radius: 40px; padding: 8px; box-shadow: 0 40px 70px -28px rgba(40,20,120,.5); position: relative; z-index: 1">
-<div style="position: relative; border-radius: 33px; overflow: hidden; aspect-ratio: 600 / 1304; background: #F2F2F7">
+<div class="tf-frmain" style="width: 46%; max-width: 250px; background: #1C1C22; border-radius: 17% / 7.8%; padding: 8px; box-shadow: 0 40px 70px -28px rgba(40,20,120,.5); position: relative; z-index: 1">
+<div style="position: relative; border-radius: 14% / 6.4%; overflow: hidden; aspect-ratio: 600 / 1304; background: #F2F2F7">
 <img src="/assets/frm-project.webp" alt="Frame project with scenes, storyboards and shot list" style="{{frmA}}">
 <img src="/assets/frm-shot.webp" alt="Frame shot details with draw, import and camera" style="{{frmB}}">
 <img src="/assets/frm-sketch.webp" alt="Frame sketching tools" style="{{frmC}}">
 </div>
 </div>
-<div aria-hidden="true" style="width: 32%; max-width: 170px; background: #E7E7EC; border-radius: 30px; padding: 6px; transform: rotate(5deg) translateY(16px); opacity: .9">
-<img src="/assets/frm-tinted.webp" alt="" style="display: block; width: 100%; border-radius: 25px">
+<div class="tf-frside" aria-hidden="true" style="width: 32%; max-width: 170px; background: #E7E7EC; border-radius: 17% / 7.8%; padding: 6px; transform: rotate(5deg) translateY(16px); opacity: .9">
+<img src="/assets/frm-tinted.webp" alt="" style="display: block; width: 100%; border-radius: 14% / 6.4%">
 </div>
 </div>
 </figure>
