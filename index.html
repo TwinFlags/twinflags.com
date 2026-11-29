@@ -35,7 +35,7 @@ a{color:inherit;text-decoration:none}
 @keyframes tfMarq{to{transform:translateX(-50%)}}
 @keyframes tfZoom{from{transform:scale(.88) translateY(40px);opacity:.3}to{transform:none;opacity:1}}
 @supports (animation-timeline: view()){.tf-zoom{animation:tfZoom linear both;animation-timeline:view();animation-range:entry 0% cover 45%}}
-@media (max-width: 640px){.tf-navlinks{display:none !important}.tf-objs{height:520px !important}.tf-pxl{left:0 !important;top:330px !important}.tf-pxr{right:0 !important;top:10px !important}.tf-pxl img,.tf-pxr img{width:100px !important;height:100px !important;border-radius:23px !important}}
+@media (max-width: 640px){.tf-celmark{height:40px !important}.tf-celfig{padding:20px 16px 150px !important}.tf-celphone{width:110px !important;right:12px !important;bottom:-28px !important}.tf-navlinks{display:none !important}.tf-objs{height:520px !important}.tf-pxl{left:0 !important;top:330px !important}.tf-pxr{right:0 !important;top:10px !important}.tf-pxl img,.tf-pxr img{width:100px !important;height:100px !important;border-radius:23px !important}}
 @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
 </style>
 <script src="/assets/tf.js"></script>
@@ -125,12 +125,12 @@ a{color:inherit;text-decoration:none}
 <!-- CELLULOID -->
 <div id="celluloid" style="max-width: 1240px; margin: 0 auto; padding: 40px 32px 140px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 56px; align-items: center">
 <div class="tf-rv" style="display: flex; flex-direction: column; gap: 18px">
-<div style="display: flex; align-items: center; gap: 14px"><img src="{{celIcon}}" alt="" style="width: 52px; height: 52px; border-radius: 12px"><img src="/assets/cel-wordmark.webp" alt="Celluloid" style="height: 52px; width: auto"><span style="font-family: 'Avenir Next', 'Nunito Sans', sans-serif; font-size: 22px; font-weight: 600; color: #0A5E4A">Screenwriting</span></div>
+<div class="tf-celhead" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px"><img src="{{celIcon}}" alt="" style="width: 52px; height: 52px; border-radius: 12px"><img class="tf-celmark" src="/assets/cel-wordmark.webp" alt="Celluloid" style="height: 52px; width: auto"><span style="font-family: 'Avenir Next', 'Nunito Sans', sans-serif; font-size: 22px; font-weight: 600; color: #0A5E4A">Screenwriting</span></div>
 <h2 style="margin: 0; font-weight: 600; font-size: clamp(34px, 4vw, 52px); line-height: 1.05; letter-spacing: -0.04em">Write without the software getting in the way.</h2>
 <p style="margin: 0; color: #55555F; max-width: 470px; font-family: 'Avenir Next', 'Nunito Sans', sans-serif">The writing app in the Celluloid Suite, for Mac, iPhone and iPad. Your screenplay formats itself as you type, your characters live right beside the page, and every project gets a cover of its own.</p>
 <a class="tf-btn" href="https://apps.apple.com/us/app/celluloid-screenwriting/id6833719575" style="align-self: flex-start; margin-top: 6px; background: {{celLight}}; transition: background .4s; color: #FFFFFF; font-weight: 600; font-size: 15px; padding: 0 20px; min-height: 46px; border-radius: 10px; display: inline-flex; align-items: center; gap: 10px">Get Screenwriting <span aria-hidden="true">→</span></a>
 </div>
-<figure class="tf-rv" style="margin: 0; background: {{celTint}}; transition: background .4s; border-radius: 28px; padding: 28px 28px 64px; display: flex; flex-direction: column; gap: 20px; position: relative">
+<figure class="tf-rv tf-celfig" style="margin: 0; background: {{celTint}}; transition: background .4s; border-radius: 28px; padding: 28px 28px 64px; display: flex; flex-direction: column; gap: 20px; position: relative">
 <div role="group" aria-label="Celluloid screens" style="display: flex; gap: 6px; font-size: 13px; font-weight: 600">
 <sc-for list="{{ celViews }}" as="v" hint-placeholder-count="2"><button type="button" onClick="{{ v.pick }}" aria-pressed="{{ v.on }}" style="{{ v.style }}">{{ v.label }}</button></sc-for>
 <span style="{{celAutoNote}}">Auto-playing</span>
@@ -139,7 +139,7 @@ a{color:inherit;text-decoration:none}
 <img src="/assets/cel-mac-editor.webp" alt="Celluloid screenplay editor on Mac" style="{{macA}}">
 <img src="/assets/cel-mac-character.webp" alt="Celluloid character profile on Mac" style="{{macB}}">
 </div>
-<div style="position: absolute; right: -14px; bottom: -36px; width: 150px; background: #1C1C22; border-radius: 30px; padding: 6px; box-shadow: 0 30px 50px -20px rgba(0,0,0,.5)">
+<div class="tf-celphone" style="position: absolute; right: -14px; bottom: -36px; width: 150px; background: #1C1C22; border-radius: 30px; padding: 6px; box-shadow: 0 30px 50px -20px rgba(0,0,0,.5)">
 <div style="position: relative; border-radius: 25px; overflow: hidden; aspect-ratio: 600 / 1304">
 <img src="/assets/cel-iphone-cover.webp" alt="Celluloid cover customization on iPhone" style="{{phoneA}}">
 <img src="/assets/cel-iphone-characters.webp" alt="Celluloid characters on iPhone" style="{{phoneB}}">
