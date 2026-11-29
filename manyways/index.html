@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project ManyWays — a TwinFlags nonprofit initiative</title>
+<meta name="description" content="Accessible games and classroom tools for children with intellectual and developmental disabilities. Many ways for a child to learn, grow, and develop.">
+<link rel="canonical" href="https://twinflags.com/manyways/">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwinFlags">
+<meta property="og:title" content="Project ManyWays — a TwinFlags nonprofit initiative">
+<meta property="og:description" content="Accessible games and classroom tools for children with intellectual and developmental disabilities. Many ways for a child to learn, grow, and develop.">
+<meta property="og:url" content="https://twinflags.com/manyways/">
+<meta property="og:image" content="https://twinflags.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:inherit;text-decoration:none}
+@keyframes mwIn{from{opacity:0;filter:blur(14px);transform:translateY(28px)}to{opacity:1;filter:none;transform:none}}
+@keyframes mwDraw{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}
+@keyframes mwBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes mwPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.7);opacity:.3}}
+.mw-in{animation:mwIn .9s cubic-bezier(.2,.7,.2,1) both}
+@supports (animation-timeline: view()){.mw-rv{animation:mwIn linear both;animation-timeline:view();animation-range:entry 0% cover 28%}}
+.mw-path{stroke-dasharray:900;animation:mwDraw 2.2s cubic-bezier(.4,0,.2,1) both}
+.mw-btn{transition:transform .2s,filter .2s}.mw-btn:hover{transform:translateY(-1px);filter:brightness(1.1)}
+.mw-card{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}.mw-card:hover{transform:translateY(-6px);box-shadow:0 24px 48px -24px rgba(20,10,60,.22)}
+.mw-nl:hover{color:#FFFFFF}
+@media (max-width: 640px){.mw-navlinks{display:none !important}.mw-branch{grid-template-columns:1fr !important;gap:18px !important}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+</style>
+<script src="/assets/tf.js"></script>
+</head>
+<body>
+<div id="app"><noscript><p style="color:#fff;font-family:sans-serif;padding:40px">TwinFlags makes the Celluloid Suite (Screenwriting and Frame) and Project ManyWays. Please enable JavaScript to view this site, or email <a href="mailto:enderasthra@gmail.com" style="color:#8F73FA">enderasthra@gmail.com</a>.</p></noscript></div>
+<template id="page">
+<div style="background: #000; color: #FFFFFF; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter Tight', system-ui, sans-serif; font-size: 17px; line-height: 1.55; overflow: hidden">
+
+<header>
+<nav aria-label="Main" style="max-width: 1240px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="/" aria-label="TwinFlags home" style="display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 20px; letter-spacing: -0.03em">
+<svg height="30" viewBox="60 100 885 790" style="width: auto; display: block" aria-hidden="true"><g fill="{{logoMain}}"><rect x="470" y="110" width="48" height="770" rx="24"></rect><rect x="542" y="380" width="48" height="500" rx="24"></rect><path d="M452,150 L452,545 C410,425 290,340 70,292 C225,250 345,198 452,150 Z"></path><path d="M608,420 L608,690 C640,595 745,520 935,480 C805,463 700,448 608,420 Z"></path></g></svg>
+<span>TwinFlags</span></a>
+<div class="mw-navlinks" style="display: flex; flex-wrap: wrap; gap: 4px 30px; font-size: 15px; color: #C9C9D1">
+<a class="mw-nl" href="/#celluloid" style="min-height: 44px; display: inline-flex; align-items: center">Screenwriting</a>
+<a class="mw-nl" href="/#frame" style="min-height: 44px; display: inline-flex; align-items: center">Frame</a>
+<a class="mw-nl" href="/manyways/" aria-current="page" style="min-height: 44px; display: inline-flex; align-items: center; color: #FFFFFF">ManyWays</a>
+</div>
+<a class="mw-btn" href="#partner" style="background: #1A1A1E; border: 1px solid #2C2C33; padding: 0 18px; min-height: 44px; border-radius: 10px; display: inline-flex; align-items: center; font-size: 15px; font-weight: 500">Partner with us</a>
+</nav>
+</header>
+
+<!-- HERO -->
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 0; text-align: center; display: flex; flex-direction: column; align-items: center">
+<span class="mw-in" style="display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: #CFC6FF; background: #18142E; border: 1px solid #2A2350; padding: 6px 14px; border-radius: 999px"><span style="position: relative; width: 8px; height: 8px"><span style="position: absolute; inset: 0; border-radius: 50%; background: #8F73FA; animation: mwPulse 2.4s ease-in-out infinite"></span><span style="position: absolute; inset: 0; border-radius: 50%; background: #8F73FA"></span></span>A TwinFlags nonprofit initiative</span>
+<h1 class="mw-in" style="margin: 26px 0 0; font-weight: 600; font-size: clamp(48px, 7vw, 96px); line-height: 1; letter-spacing: -0.05em; animation-delay: .1s">Project ManyWays</h1>
+<p class="mw-in" style="margin: 20px 0 0; font-size: clamp(22px, 2.4vw, 28px); font-weight: 500; letter-spacing: -0.02em; color: #FFFFFF; animation-delay: .16s">Many ways for a child to learn, grow, and develop.</p>
+<p class="mw-in" style="margin: 14px 0 0; font-size: 18px; color: #A1A1AA; max-width: 600px; animation-delay: .22s">Accessible games and classroom tools for children with intellectual and developmental disabilities, made to fit the lessons teachers already teach.</p>
+<div class="mw-in" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; animation-delay: .28s">
+<a class="mw-btn" href="#modules" style="background: #4721C2; color: #FFFFFF; font-weight: 600; font-size: 15px; padding: 0 20px; min-height: 46px; border-radius: 10px; display: inline-flex; align-items: center; gap: 10px">See the first activities <span aria-hidden="true">→</span></a>
+<a class="mw-btn" href="#partner" style="color: #C9C9D1; font-size: 15px; padding: 0 18px; min-height: 46px; display: inline-flex; align-items: center">Partner with us</a>
+</div>
+
+<!-- one skill, many ways -->
+<div class="mw-in" style="width: 100%; max-width: 900px; margin-top: 64px; animation-delay: .34s">
+<div style="border-radius: 24px; background: linear-gradient(150deg, #1E1E25, #0E0E12 60%); border: 1px solid rgba(255,255,255,.1); box-shadow: 0 60px 100px -40px rgba(143,115,250,.4); padding: 32px; animation: mwBob 9s ease-in-out infinite">
+<div class="mw-branch" style="display: grid; grid-template-columns: 170px minmax(0, 1fr) 210px; align-items: center; gap: 8px">
+<div style="text-align: left; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; letter-spacing: .1em; color: #8A8A94">ONE SKILL</span><span style="font-size: 20px; font-weight: 600; letter-spacing: -0.02em">The teacher’s goal</span></div>
+<svg aria-hidden="true" viewBox="0 0 400 240" style="width: 100%; height: auto; display: block; overflow: visible">
+<path class="mw-path" d="M0 120 C 80 120, 110 120, 170 120" fill="none" stroke="#FFFFFF" stroke-width="3"></path>
+<path class="mw-path" d="M170 120 C 260 120, 290 30, 400 30" fill="none" stroke="{{c0}}" stroke-width="{{t0}}" style="animation-delay: .8s; transition: stroke .4s, stroke-width .4s"></path>
+<path class="mw-path" d="M170 120 C 260 120, 290 120, 400 120" fill="none" stroke="{{c1}}" stroke-width="{{t1}}" style="animation-delay: 1s; transition: stroke .4s, stroke-width .4s"></path>
+<path class="mw-path" d="M170 120 C 260 120, 290 210, 400 210" fill="none" stroke="{{c2}}" stroke-width="{{t2}}" style="animation-delay: 1.2s; transition: stroke .4s, stroke-width .4s"></path>
+<circle cx="170" cy="120" r="9" fill="#FFFFFF"></circle>
+</svg>
+<div role="group" aria-label="Ways to practise" style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ ways }}" as="w" hint-placeholder-count="3"><button type="button" onClick="{{ w.pick }}" aria-pressed="{{ w.on }}" style="{{ w.style }}"><span style="{{ w.dot }}"></span>{{ w.label }}</button></sc-for>
+</div>
+</div>
+<p style="margin: 20px 0 0; font-size: 15px; color: #A1A1AA; text-align: center">{{wayNote}}</p>
+</div>
+</div>
+</section>
+
+<!-- WHITE -->
+<section style="background: #FFFFFF; color: #0B0B0F; border-radius: 32px 32px 0 0; margin-top: 96px">
+
+<!-- how it works -->
+<div style="max-width: 1240px; margin: 0 auto; padding: 112px 32px 40px; text-align: center">
+<span class="mw-rv" style="font-size: 14px; font-weight: 600; color: #4721C2">How it works</span>
+<h2 class="mw-rv" style="margin: 14px auto 0; font-weight: 600; font-size: clamp(34px, 4.4vw, 56px); line-height: 1.05; letter-spacing: -0.04em; max-width: 780px">The teacher leads. The activity adapts.</h2>
+</div>
+<div style="max-width: 1240px; margin: 0 auto; padding: 24px 32px 112px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px">
+<div class="mw-card mw-rv" style="background: #F4F4F6; border-radius: 22px; padding: 30px; display: flex; flex-direction: column; gap: 12px">
+<span style="width: 44px; height: 44px; border-radius: 12px; background: #EEE9FF; color: #4721C2; font-weight: 700; display: flex; align-items: center; justify-content: center">1</span>
+<span style="font-weight: 600; font-size: 21px; letter-spacing: -0.02em">Pick a skill</span>
+<span style="font-size: 15px; color: #55555F">Start from a goal the child is already working on in class.</span>
+</div>
+<div class="mw-card mw-rv" style="background: #F4F4F6; border-radius: 22px; padding: 30px; display: flex; flex-direction: column; gap: 12px">
+<span style="width: 44px; height: 44px; border-radius: 12px; background: #FBF0DC; color: #875714; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span>
+<span style="font-weight: 600; font-size: 21px; letter-spacing: -0.02em">Choose and adjust an activity</span>
+<span style="font-size: 15px; color: #55555F">Set the difficulty, the pacing and the cues to suit each child and the supports they already use.</span>
+</div>
+<div class="mw-card mw-rv" style="background: #F4F4F6; border-radius: 22px; padding: 30px; display: flex; flex-direction: column; gap: 12px">
+<span style="width: 44px; height: 44px; border-radius: 12px; background: #E3F4EE; color: #0A5E4A; font-weight: 700; display: flex; align-items: center; justify-content: center">3</span>
+<span style="font-weight: 600; font-size: 21px; letter-spacing: -0.02em">Practise it many ways</span>
+<span style="font-size: 15px; color: #55555F">On a shared device, with printed cards, or through a hands-on activity. Offline or on paper, in the language the class uses.</span>
+</div>
+</div>
+
+<!-- who for -->
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 32px 112px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 56px; align-items: start">
+<h2 class="mw-rv" style="margin: 0; font-weight: 600; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.05; letter-spacing: -0.04em">Who we’re building for</h2>
+<div class="mw-rv" style="display: flex; flex-direction: column; gap: 16px; font-size: 19px; color: #3A3A44">
+<p style="margin: 0">We’re starting with children with intellectual disabilities, including children with Down syndrome, and autistic children who need support with learning or communication.</p>
+<p style="margin: 0; color: #6B6B76">The first activities are built for short sessions, clear steps and flexible pacing. With educators, we’ll explore what comes next, such as planning and organisation for learners with ADHD, and reading, writing and maths for learners with specific learning disabilities.</p>
+</div>
+</div>
+
+<!-- modules -->
+<div id="modules" style="max-width: 1240px; margin: 0 auto; padding: 0 32px 120px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 32px">
+<div class="mw-rv" style="display: flex; flex-direction: column; gap: 12px"><span style="font-size: 14px; font-weight: 600; color: #4721C2">The first four activities</span><h2 style="margin: 0; font-weight: 600; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.05; letter-spacing: -0.04em">Small steps that carry into the day.</h2></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 16px">
+<sc-for list="{{ modules }}" as="m" hint-placeholder-count="4">
+<article class="mw-card mw-rv" style="{{ m.card }}">
+<span style="{{ m.tile }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ m.icon }}"></path></svg></span>
+<h3 style="margin: 0; font-weight: 600; font-size: 22px; letter-spacing: -0.02em">{{ m.name }}</h3>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 600; letter-spacing: .08em; color: #6B6B76">THE CHILD PRACTISES</span><span style="font-size: 15px; color: #2A2A33">{{ m.practise }}</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 600; letter-spacing: .08em; color: #6B6B76">THE TEACHER CAN</span><span style="font-size: 15px; color: #2A2A33">{{ m.adapt }}</span></div>
+</article>
+</sc-for>
+</div>
+</div>
+
+<!-- success -->
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 32px 120px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 56px; align-items: center">
+<div class="mw-rv" style="display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 14px; font-weight: 600; color: #0A5E4A">What success looks like</span>
+<h2 style="margin: 0; font-weight: 600; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.05; letter-spacing: -0.04em">A skill practised here, used in real life.</h2>
+<p style="margin: 0; color: #55555F">Teachers can look for these changes in routines the child already takes part in.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div class="mw-rv" style="background: #FCE8EA; border-radius: 20px; padding: 24px 26px; display: flex; gap: 16px; align-items: flex-start"><span style="flex: none; font-size: 13px; font-weight: 600; color: #A8263B; background: #FFFFFF; padding: 4px 10px; border-radius: 999px">Picture Choices</span><span style="font-size: 17px; color: #2A2A33">A child uses a familiar picture card to choose a snack.</span></div>
+<div class="mw-rv" style="background: #E5EFFC; border-radius: 20px; padding: 24px 26px; display: flex; gap: 16px; align-items: flex-start"><span style="flex: none; font-size: 13px; font-weight: 600; color: #0554BD; background: #FFFFFF; padding: 4px 10px; border-radius: 999px">Visual Schedule</span><span style="font-size: 17px; color: #2A2A33">A child checks what comes next with fewer reminders from an adult.</span></div>
+</div>
+</div>
+</section>
+
+<!-- BLACK: pilot + partner -->
+<section id="partner" style="background: #000; border-radius: 32px 32px 0 0; margin-top: -32px; position: relative">
+<div style="max-width: 1240px; margin: 0 auto; padding: 112px 32px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 56px; align-items: start">
+<div class="mw-rv" style="display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 14px; color: #8F73FA">Where we are</span>
+<h2 style="margin: 0; font-weight: 600; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.05; letter-spacing: -0.04em">Starting with a four-week school pilot.</h2>
+<p style="margin: 0; color: #A1A1AA">We’re working with a partner school to see how ManyWays fits into everyday lessons, and to learn which materials teachers already use and where adapting them takes the most time.</p>
+</div>
+<div class="mw-rv" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px">
+<div style="background: #0F0F13; border: 1px solid #1F1F26; border-radius: 18px; padding: 22px"><div style="font-size: 13px; color: #8A8A94">We’ll track</div><div style="margin-top: 6px; font-weight: 600">How long each activity takes to set up</div></div>
+<div style="background: #0F0F13; border: 1px solid #1F1F26; border-radius: 18px; padding: 22px"><div style="font-size: 13px; color: #8A8A94">We’ll track</div><div style="margin-top: 6px; font-weight: 600">Which activities teachers choose to use again</div></div>
+<div style="background: #0F0F13; border: 1px solid #1F1F26; border-radius: 18px; padding: 22px"><div style="font-size: 13px; color: #8A8A94">We’ll track</div><div style="margin-top: 6px; font-weight: 600">What children do on their own or with support</div></div>
+<div style="background: #0F0F13; border: 1px solid #1F1F26; border-radius: 18px; padding: 22px"><div style="font-size: 13px; color: #8A8A94">Status</div><div style="margin-top: 6px; font-weight: 600; display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #F2C263"></span>Planning the pilot</div></div>
+</div>
+</div>
+
+<div style="max-width: 1240px; margin: 0 auto; padding: 112px 32px 80px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 20px">
+<h2 class="mw-rv" style="margin: 0; font-weight: 600; font-size: clamp(36px, 4.6vw, 60px); line-height: 1.02; letter-spacing: -0.045em">Teach, or know a school that might?</h2>
+<p class="mw-rv" style="margin: 0; color: #A1A1AA; max-width: 560px">We’d love to hear from special educators, therapists, schools and families. Tell us what would make your classroom easier.</p>
+<a class="mw-btn mw-rv" href="mailto:enderasthra@gmail.com" style="background: #4721C2; color: #FFFFFF; font-weight: 600; font-size: 15px; padding: 0 22px; min-height: 48px; border-radius: 10px; display: inline-flex; align-items: center; gap: 10px">Get in touch <span aria-hidden="true">→</span></a>
+<a class="mw-btn mw-rv" href="mailto:enderasthra@gmail.com?subject=Follow%20the%20ManyWays%20pilot" style="margin-top: 20px; border: 1px solid #2C2C33; border-radius: 10px; background: #1A1A1E; color: #FFFFFF; font-size: 15px; font-weight: 600; padding: 0 20px; min-height: 46px; display: inline-flex; align-items: center">Follow the pilot by email</a>
+</div>
+<footer style="max-width: 1240px; margin: 0 auto; padding: 40px 32px 36px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; font-size: 14px; color: #8A8A94; border-top: 1px solid #1F1F26">
+<span style="display: flex; align-items: center; gap: 12px"><svg height="18" viewBox="60 100 885 790" style="width: auto; display: block" aria-hidden="true"><g fill="{{logoMain}}"><rect x="470" y="110" width="48" height="770" rx="24"></rect><rect x="542" y="380" width="48" height="500" rx="24"></rect><path d="M452,150 L452,545 C410,425 290,340 70,292 C225,250 345,198 452,150 Z"></path><path d="M608,420 L608,690 C640,595 745,520 935,480 C805,463 700,448 608,420 Z"></path></g></svg>Project ManyWays is a nonprofit initiative of TwinFlags.</span>
+<div style="display: flex; flex-wrap: wrap; gap: 24px"><a class="mw-nl" href="/">Celluloid Suite</a><a class="mw-nl" href="https://github.com/TwinFlags">GitHub</a></div>
+</footer>
+</section>
+</div>
+</template>
+<script>
+window.Component = class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { way: 0, auto: true };
+  }
+  componentDidMount() {
+    this.t = setInterval(() => { if (this.state.auto) this.setState({ way: (this.state.way + 1) % 3 }); }, 3000);
+  }
+  componentWillUnmount() { clearInterval(this.t); }
+  renderVals() {
+    const w = this.state.way;
+    const WAYS = [
+      ['On a shared device', '#8F73FA', 'On a shared device: the teacher sets the difficulty, pacing and cues.'],
+      ['With printed cards', '#F2C263', 'With printed cards: the same skill, no screen needed.'],
+      ['Hands-on', '#84DCC6', 'Through a hands-on activity in the classroom.']
+    ];
+    const out = {
+      logoMain: (this.props.logo ?? 'Gold') === 'Green' ? '#1FE783' : '#D2AE60',
+      wayNote: WAYS[w][2]
+    };
+    WAYS.forEach((d, i) => { out['c' + i] = i === w ? d[1] : '#3A3A44'; out['t' + i] = i === w ? 4 : 2; });
+    out.ways = WAYS.map((d, i) => ({
+      label: d[0], on: i === w, pick: () => this.setState({ way: i, auto: false }),
+      dot: 'flex: none; width: 10px; height: 10px; border-radius: 50%; background: ' + d[1] + ';',
+      style: 'min-height: 44px; padding: 0 14px; border-radius: 12px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 10px; text-align: left; transition: all .25s; ' +
+        (i === w ? 'background: #FFFFFF; color: #0B0B0F; border: 1px solid #FFFFFF;' : 'background: transparent; color: #C9C9D1; border: 1px solid #2C2C33;')
+    }));
+    const MODS = [
+      ['Firefly Orchestra', 'Recognising and repeating a short pattern', 'Adjust the sequence length, choose light or sound cues, or use printed pattern cards.', '#EEE9FF', '#4721C2', 'M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z'],
+      ['Everyday Sequences', 'Putting the steps of a familiar routine in order', 'Choose two to four steps and use on-screen pictures or printed cards.', '#FBF0DC', '#875714', 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01'],
+      ['Picture Choices', 'Communicating a choice by pointing, tapping, or handing over a card', 'Use familiar photos or symbols and offer response options that work for the child.', '#FCE8EA', '#A8263B', 'M3 5h8v8H3zM13 11h8v8h-8zM7 13v4h6'],
+      ['Visual Schedule', 'Using pictures to see what’s happening now and what comes next', 'Use a first–then board or a picture schedule that matches the classroom routine.', '#E3F4EE', '#0A5E4A', 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z']
+    ];
+    out.modules = MODS.map((m) => ({
+      name: m[0], practise: m[1], adapt: m[2], icon: m[5],
+      card: 'background: #F4F4F6; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 16px;',
+      tile: 'width: 48px; height: 48px; border-radius: 13px; background: ' + m[3] + '; color: ' + m[4] + '; display: flex; align-items: center; justify-content: center;'
+    }));
+    return out;
+  }
+}
+</script>
+</body>
+</html>
