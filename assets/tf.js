@@ -158,6 +158,40 @@
     if (comp.componentDidMount) comp.componentDidMount();
   }
 
+  function revealOnce() {
+    var els = document.querySelectorAll('.tf-rv, .mw-rv');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) {
+      for (var i = 0; i < els.length; i++) els[i].classList.add('rv-in');
+      document.documentElement.classList.add('rv-js');
+      return;
+    }
+    var st = document.createElement('style');
+    st.textContent = '.rv-js .tf-rv,.rv-js .mw-rv{animation:none !important;opacity:0;filter:blur(12px);transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),filter .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}' +
+      '.rv-js .tf-rv.rv-in,.rv-js .mw-rv.rv-in{opacity:1;filter:none;transform:none}';
+    document.head.appendChild(st);
+    document.documentElement.classList.add('rv-js');
+    var pending = Array.prototype.slice.call(els), ticking = false;
+    function check() {
+      ticking = false;
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      pending = pending.filter(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < vh * 0.92) { el.classList.add('rv-in'); return false; }
+        return true;
+      });
+      if (!pending.length) {
+        window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll);
+        clearInterval(timer);
+      }
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(check); } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    var timer = setInterval(check, 400);
+    check();
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     var tpl = document.getElementById('page');
     var mount = document.getElementById('app');
@@ -165,6 +199,7 @@
     var comp = new C({});
     mount.innerHTML = '';
     build(tpl.content, mount, comp);
+    revealOnce();
     if (location.hash) {
       var t = document.getElementById(location.hash.slice(1));
       if (t) setTimeout(function () { t.scrollIntoView(); }, 50);
