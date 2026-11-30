@@ -162,17 +162,17 @@ a{color:inherit;text-decoration:none}
 </div>
 <div style="display: flex; align-items: flex-end; justify-content: center; gap: 18px; width: 100%">
 <div class="tf-frside" aria-hidden="true" style="width: 32%; max-width: 170px; background: #E7E7EC; border-radius: 17% / 7.8%; padding: 6px; transform: rotate(-5deg) translateY(16px); opacity: .9">
-<img src="/assets/frm-library.webp" alt="" style="display: block; width: 100%; border-radius: 14% / 6.4%">
+<img src="/assets/frm-shotlist.webp" alt="" style="display: block; width: 100%; border-radius: 14% / 6.4%">
 </div>
 <div class="tf-frmain" style="width: 46%; max-width: 250px; background: #1C1C22; border-radius: 17% / 7.8%; padding: 8px; box-shadow: 0 40px 70px -28px rgba(40,20,120,.5); position: relative; z-index: 1">
 <div style="position: relative; border-radius: 14% / 6.4%; overflow: hidden; aspect-ratio: 600 / 1304; background: #F2F2F7">
-<img src="/assets/frm-project.webp" alt="Frame project with scenes, storyboards and shot list" style="{{frmA}}">
+<img src="/assets/frm-boards.webp" alt="Storyboard frames for a scene in Frame on iPhone" style="{{frmA}}">
 <img src="/assets/frm-shot.webp" alt="Frame shot details with draw, import and camera" style="{{frmB}}">
-<img src="/assets/frm-sketch.webp" alt="Frame sketching tools" style="{{frmC}}">
+<img src="/assets/frm-library.webp" alt="A Frame project with its camera package and scenes on iPhone" style="{{frmC}}">
 </div>
 </div>
 <div class="tf-frside" aria-hidden="true" style="width: 32%; max-width: 170px; background: #E7E7EC; border-radius: 17% / 7.8%; padding: 6px; transform: rotate(5deg) translateY(16px); opacity: .9">
-<img src="/assets/frm-tinted.webp" alt="" style="display: block; width: 100%; border-radius: 14% / 6.4%">
+<video src="/assets/frm-iphone-walkthrough.mp4" poster="/assets/frm-iphone-walkthrough-poster.webp" autoplay muted loop playsinline preload="metadata" style="display: block; width: 100%; aspect-ratio: 590 / 1282; object-fit: cover; border-radius: 14% / 6.4%"></video>
 </div>
 </div>
 </figure>
@@ -254,7 +254,6 @@ window.Component = class Component extends DCLogic {
     const s = this.state;
     const c = CEL[s.cel], f = FRM[s.frm];
     const layer = (on) => 'position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: opacity .5s ease, transform .6s cubic-bezier(.2,.7,.2,1); ' + (on ? 'opacity: 1; transform: none;' : 'opacity: 0; transform: scale(1.03);');
-    const shotLayer = (on) => 'position: absolute; left: 0; top: 0; width: 100%; height: auto; transition: opacity .5s ease, transform .6s cubic-bezier(.2,.7,.2,1); ' + (on ? 'opacity: 1; transform: none;' : 'opacity: 0; transform: scale(1.03);');
     const pill = (on, col) => 'min-height: 36px; padding: 0 14px; border-radius: 999px; font: inherit; cursor: pointer; transition: all .2s; ' + (on ? 'background: ' + col + '; color: #FFFFFF; border: 1px solid ' + col + ';' : 'background: rgba(255,255,255,.7); color: #2A2A33; border: 1px solid transparent;');
     const WORDS = [['storytellers.', '#FFFFFF'], ['screenwriters.', '#84DCC6'], ['directors.', '#8F73FA'], ['filmmakers.', '#F2C263']];
     const px = (dx, dy, extra) => 'position: absolute; ' + extra + ' transform: translate(' + (s.mx * dx).toFixed(1) + 'px, ' + (s.my * dy).toFixed(1) + 'px); transition: transform .6s cubic-bezier(.2,.7,.2,1);';
@@ -275,9 +274,9 @@ window.Component = class Component extends DCLogic {
       frmLight: f[1], frmTint: f[2], frmIcon: f[3],
       macA: layer(s.celView === 0), macB: layer(s.celView === 1),
       phoneA: layer(s.celView === 0), phoneB: layer(s.celView === 1),
-      frmA: layer(s.frmView === 0), frmB: shotLayer(s.frmView === 1), frmC: layer(s.frmView === 2),
+      frmA: layer(s.frmView === 0), frmB: layer(s.frmView === 1), frmC: layer(s.frmView === 2),
       celViews: ['Screenplay', 'Characters'].map((l, i) => ({ label: l, on: s.celView === i, pick: () => this.setState({ celView: i, celAuto: false }), style: pill(s.celView === i, c[1]) })),
-      frmViews: ['Project', 'Shot details', 'Sketch'].map((l, i) => ({ label: l, on: s.frmView === i, pick: () => this.setState({ frmView: i, frmAuto: false }), style: pill(s.frmView === i, f[1]) })),
+      frmViews: ['Storyboards', 'Shot details', 'Camera package'].map((l, i) => ({ label: l, on: s.frmView === i, pick: () => this.setState({ frmView: i, frmAuto: false }), style: pill(s.frmView === i, f[1]) })),
       celThemes: CEL.map((t, i) => ({ name: t[0], on: i === s.cel, pick: () => this.setState({ cel: i }),
         dot: 'display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: ' + t[1] + ';',
         style: 'min-height: 38px; padding: 0 14px 0 10px; border-radius: 999px; font: inherit; font-family: "Avenir Next", "Nunito Sans", sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; color: #0B0B0F; transition: all .2s; ' + (i === s.cel ? 'background: ' + t[2] + '; border: 1px solid ' + t[1] + ';' : 'background: #F4F4F6; border: 1px solid transparent;') })),
