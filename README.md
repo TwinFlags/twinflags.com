@@ -1,6 +1,6 @@
 # twinflags.com
 
-Static website for TwinFlags: the Celluloid Suite (Screenwriting and Frame) and Project ManyWays, a TwinFlags nonprofit initiative.
+Static website for TwinFlags: the Celluloid Suite (Screenwriting, Frame and Slate) and Project ManyWays, a TwinFlags nonprofit initiative.
 
 - `index.html`: home page (Celluloid Suite)
 - `manyways/index.html`: Project ManyWays
