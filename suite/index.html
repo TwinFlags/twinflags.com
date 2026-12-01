@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Celluloid Suite: Screenwriting, Frame and Slate — TwinFlags</title>
+<meta name="description" content="How Screenwriting, Frame and Slate work together: write the screenplay, plan every shot, then schedule the shoot and send the call sheets. For Mac, iPhone and iPad.">
+<link rel="canonical" href="https://twinflags.com/suite/">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwinFlags">
+<meta property="og:title" content="The Celluloid Suite: Screenwriting, Frame and Slate">
+<meta property="og:description" content="Write the screenplay, plan every shot, then schedule the shoot and send the call sheets. Three apps for filmmakers on Mac, iPhone and iPad.">
+<meta property="og:url" content="https://twinflags.com/suite/">
+<meta property="og:image" content="https://twinflags.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter Tight',system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.nl{min-height:44px;display:inline-flex;align-items:center;color:#C9C9D1}.nl:hover,.nl[aria-current]{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;font-size:15px;transition:transform .2s,filter .2s;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.1)}
+.pill{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;letter-spacing:0}
+@keyframes in{from{opacity:0;filter:blur(14px);transform:translateY(28px)}to{opacity:1;filter:none;transform:none}}
+.in{animation:in .9s cubic-bezier(.2,.7,.2,1) both}
+@supports (animation-timeline: view()){.rv{animation:in linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-0.04em}
+h2{font-size:clamp(34px,4.4vw,56px);line-height:1.05}
+.lead{color:#55555F;max-width:620px;margin:0}
+.white{background:#fff;color:#0B0B0F;border-radius:32px 32px 0 0;position:relative;z-index:2}
+.soft{background:#F4F4F6;color:#0B0B0F}
+.kicker{display:flex;align-items:center;gap:12px;font-weight:700;font-size:26px;letter-spacing:-0.03em}
+.kicker img{width:48px;height:48px;border-radius:11px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:48px;align-items:center}
+.shot{border-radius:16px;overflow:hidden;background:#121214;padding:7px;box-shadow:0 30px 60px -28px rgba(20,20,40,.45)}
+.shot img,.shot video{border-radius:10px;width:100%}
+.cap{font-size:14px;color:#6B6B76;margin:12px 4px 0}
+.feats{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:14px}
+.feats li{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;color:#33333B}
+.feats li svg{margin-top:4px}
+.feats b{color:#0B0B0F;font-weight:600}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.tabs button{font:inherit;font-size:13px;font-weight:600;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #DADAE0;background:#fff;color:#33333B;cursor:pointer}
+.tabs button[aria-pressed=true]{color:#fff;border-color:transparent}
+.views{position:relative;aspect-ratio:1600/1199}
+.views img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
+.views img.on{opacity:1}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:48px;position:relative}
+.step{background:#F4F4F6;border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:12px;position:relative}
+.step .n{font-size:13px;font-weight:600;color:#8A8A94;letter-spacing:.08em}
+.step img.ic{width:52px;height:52px;border-radius:12px;box-shadow:0 6px 16px -8px rgba(0,0,0,.3)}
+.step h3{font-size:24px;letter-spacing:-0.03em}
+.step p{margin:0;color:#55555F;font-size:15px}
+.file{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#33333B;background:#fff;border:1px solid #E3E3E8;border-radius:999px;padding:5px 12px;align-self:flex-start}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 32px 24px;scrollbar-width:thin}
+.strip figure{margin:0;flex:0 0 min(78vw,340px);scroll-snap-align:start;background:#fff;border-radius:16px;padding:10px 10px 12px;box-shadow:0 18px 40px -26px rgba(20,10,60,.35)}
+.strip img{border-radius:9px;aspect-ratio:16/9;object-fit:cover;width:100%}
+.strip figcaption{font-size:13px;color:#55555F;margin-top:9px;display:flex;gap:10px}
+.strip figcaption b{color:#4721C2}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.tile{background:#0F0F13;border:1px solid #1F1F26;border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:10px}
+.tile h3{font-size:20px;letter-spacing:-0.02em}
+.tile p{margin:0;color:#A1A1AA;font-size:15px}
+.req{background:#0F0F13;border:1px solid #1F1F26;border-radius:28px;padding:clamp(24px,5vw,56px)}
+.req label[for]{display:block;font-size:13px;font-weight:600;color:#A1A1AA;letter-spacing:.04em;margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid #2C2C33;background:#16161B;color:#C9C9D1;font-size:15px;cursor:pointer;transition:background .2s,border-color .2s}
+.chips input:checked+span{background:#fff;color:#0B0B0F;border-color:#fff}
+.chips input:focus-visible+span{outline:2px solid #8F73FA;outline-offset:2px}
+.chips img{width:20px;height:20px;border-radius:5px}
+.field{width:100%;font:inherit;font-size:16px;color:#fff;background:#16161B;border:1px solid #2C2C33;border-radius:12px;padding:14px 16px}
+.field:focus{outline:2px solid #8F73FA;outline-offset:1px}
+textarea.field{min-height:150px;resize:vertical}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+@media (max-width:640px){.wrap{padding:0 20px}.strip{padding:4px 20px 24px}.navlinks{display:none !important}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+
+<header style="position:relative;z-index:5">
+<nav aria-label="Main" class="wrap" style="padding-top:22px;padding-bottom:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+<a href="/" aria-label="TwinFlags home" style="display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;letter-spacing:-0.03em">
+<svg height="30" viewBox="60 100 885 790" style="width:auto;display:block" aria-hidden="true"><g fill="#D2AE60"><rect x="470" y="110" width="48" height="770" rx="24"></rect><rect x="542" y="380" width="48" height="500" rx="24"></rect><path d="M452,150 L452,545 C410,425 290,340 70,292 C225,250 345,198 452,150 Z"></path><path d="M608,420 L608,690 C640,595 745,520 935,480 C805,463 700,448 608,420 Z"></path></g></svg>
+<span>TwinFlags</span></a>
+<div class="navlinks" style="display:flex;flex-wrap:wrap;gap:4px 30px;font-size:15px">
+<a class="nl" href="/suite/" aria-current="page">Celluloid Suite</a>
+<a class="nl" href="#screenwriting">Screenwriting</a>
+<a class="nl" href="#frame">Frame</a>
+<a class="nl" href="#slate">Slate</a>
+<a class="nl" href="/manyways/">ManyWays</a>
+</div>
+<a class="btn" href="#request" style="background:#1A1A1E;border:1px solid #2C2C33;font-weight:500">Request a feature</a>
+</nav>
+</header>
+
+<!-- HERO -->
+<section class="wrap" style="padding-top:56px;padding-bottom:140px;text-align:center;position:relative">
+<div class="in" style="display:flex;justify-content:center;gap:14px;margin-bottom:34px">
+<img src="/assets/cel-icon-triv.webp" alt="" style="width:72px;height:72px;border-radius:17px;transform:rotate(-6deg) translateY(6px)">
+<img src="/assets/frm-icon-indigo.webp" alt="" style="width:72px;height:72px;border-radius:17px">
+<img src="/assets/slt-icon-amber.webp" alt="" style="width:72px;height:72px;border-radius:17px;transform:rotate(6deg) translateY(6px)">
+</div>
+<p class="in" style="margin:0 0 18px;font-family:'Avenir Next','Nunito Sans',sans-serif;font-size:15px;font-weight:600;letter-spacing:.38em;text-transform:uppercase;color:#84DCC6">The Celluloid Suite</p>
+<h1 class="in" style="font-size:clamp(44px,7vw,92px);line-height:.98;letter-spacing:-0.05em;max-width:980px;margin:0 auto">From the first page to the last call sheet.</h1>
+<p class="in" style="margin:28px auto 0;max-width:640px;color:#A1A1AA;font-size:19px">Three apps for filmmakers on Mac, iPhone and iPad. Write the screenplay in Screenwriting, plan every shot in Frame, then schedule the shoot and send the call sheets in Slate.</p>
+<div class="in" style="margin-top:36px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px">
+<a class="btn" href="#together" style="background:#fff;color:#0B0B0F">See how they work together <span aria-hidden="true">↓</span></a>
+<a class="btn" href="https://apps.apple.com/us/app/celluloid-screenwriting/id6833719575" style="background:#0A5E4A;color:#fff">Get Screenwriting</a>
+</div>
+</section>
+
+<!-- TOGETHER -->
+<section id="together" class="white">
+<div class="wrap" style="padding-top:112px;padding-bottom:120px">
+<div class="rv" style="text-align:center">
+<h2 style="max-width:820px;margin:0 auto">One script. Three apps. Each picks up where the last one stops.</h2>
+<p class="lead" style="margin:22px auto 0;font-size:18px">Every app opens the screenplay you wrote, so nothing gets retyped. Here’s how our sample short, <i>Low Tide</i>, goes from page to set.</p>
+</div>
+<div class="flow">
+<div class="step rv">
+<span class="n">01 · WRITE</span>
+<img class="ic" src="/assets/cel-icon-triv.webp" alt="">
+<h3>Screenwriting</h3>
+<p>Write the screenplay. Scenes, characters, notes and research live together in a Project Book.</p>
+<span class="file"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0A5E4A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Exports a Project Book, Final Draft or Fountain</span>
+</div>
+<div class="step rv">
+<span class="n">02 · SEE IT</span>
+<img class="ic" src="/assets/frm-icon-indigo.webp" alt="">
+<h3>Frame</h3>
+<p>Open the Project Book or script and Frame breaks it into scenes. Storyboard each one, then build the shot list.</p>
+<span class="file"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4721C2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Exports a shot book PDF</span>
+</div>
+<div class="step rv">
+<span class="n">03 · SHOOT IT</span>
+<img class="ic" src="/assets/slt-icon-amber.webp" alt="">
+<h3>Slate</h3>
+<p>Open the same script and its scenes land on a stripboard. Plan the days, send call sheets and track who has confirmed.</p>
+<span class="file"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A0560A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Exports call sheets, schedules and reports</span>
+</div>
+</div>
+<p class="rv" style="margin:28px auto 0;text-align:center;font-size:14px;color:#8A8A94;max-width:640px">The apps hand work to each other through files you choose to share, so each one also works on its own, with any Final Draft or Fountain script.</p>
+</div>
+
+<!-- SCREENWRITING -->
+<div id="screenwriting" class="wrap" style="padding-bottom:140px">
+<div class="grid2">
+<div class="rv" style="display:flex;flex-direction:column;gap:18px">
+<div class="kicker"><img src="/assets/cel-icon-triv.webp" alt="">Screenwriting <span class="pill" style="background:#E3F4EE;color:#0A5E4A">Out now</span></div>
+<h2>Write the scene. Not the formatting.</h2>
+<p class="lead">Scene headings, action, character cues and dialogue fall into place as you type. Everything else about the film sits one tap from the page.</p>
+<ul class="feats">
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A5E4A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>A Project Book for every film.</b> Drafts, characters, notes and research together, behind a cover of its own.</span></li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A5E4A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Characters that find themselves.</b> Names from your script appear on their own, with guided profiles for what each one wants, fears and hides.</span></li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A5E4A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Every draft kept.</b> Version history, Project Book backups, and sync through your own iCloud.</span></li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A5E4A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Industry files in and out.</b> Import Final Draft and Fountain. Export PDF, Final Draft or Fountain.</span></li>
+</ul>
+<a class="btn" href="https://apps.apple.com/us/app/celluloid-screenwriting/id6833719575" style="align-self:flex-start;margin-top:8px;background:#0A5E4A;color:#fff">Get Screenwriting <span aria-hidden="true">→</span></a>
+</div>
+<figure class="rv" style="margin:0;background:#E3F4EE;border-radius:28px;padding:24px 24px 28px;position:relative">
+<div class="tabs" role="group" aria-label="Screenwriting screens" data-views="cel" data-color="#0A5E4A">
+<button type="button" aria-pressed="true">Editor</button><button type="button" aria-pressed="false">Characters</button><button type="button" aria-pressed="false">Notes &amp; Ideas</button>
+</div>
+<div class="shot"><div class="views" id="cel">
+<img class="on" src="/assets/cel-ipad-editor.webp" alt="The Low Tide screenplay in the Screenwriting editor on iPad">
+<img src="/assets/cel-ipad-character.webp" alt="June's guided character profile in Screenwriting on iPad" loading="lazy">
+<img src="/assets/cel-ipad-notes.webp" alt="Notes and ideas for Low Tide in Screenwriting on iPad" loading="lazy">
+</div></div>
+<div style="position:absolute;right:-10px;bottom:-40px;width:clamp(96px,16vw,150px);background:#1C1C22;border-radius:17%/7.8%;padding:6px;box-shadow:0 30px 50px -20px rgba(0,0,0,.5)">
+<img src="/assets/cel-iphone-dialogue.webp" alt="Dialogue in the Screenwriting editor on iPhone" style="border-radius:14%/6.4%" loading="lazy">
+</div>
+</figure>
+</div>
+</div>
+
+<!-- FRAME -->
+<div id="frame" class="soft" style="padding:120px 0 130px">
+<div class="wrap">
+<div class="grid2">
+<div class="rv" style="display:flex;flex-direction:column;gap:18px">
+<div class="kicker"><img src="/assets/frm-icon-indigo.webp" alt="">Frame <span class="pill" style="background:#EEE9FF;color:#4721C2">Coming soon</span></div>
+<h2>See every shot before you’re on set.</h2>
+<p class="lead">Frame turns the script into scenes, then into shots. Sketch the frame with Apple Pencil, import a reference, or grab one with the camera.</p>
+<ul class="feats">
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4721C2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Scene breakdowns.</b> The scene’s text beside its cast, props, location and wardrobe.</span></li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4721C2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>A shot list your crew can read.</b> Size, angle, movement, lens and duration for every shot, scene by scene.</span></li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4721C2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Your camera package.</b> Body, lenses, frame rate and format, set once and changed per shot when you need to.</span></li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4721C2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Share it.</b> Floor plans, a shot book PDF for the crew, and projects shared through iCloud.</span></li>
+</ul>
+<a class="btn" href="mailto:enderasthra@gmail.com?subject=Tell%20me%20when%20Frame%20launches" style="align-self:flex-start;margin-top:8px;background:#4721C2;color:#fff">Get notified when it’s out <span aria-hidden="true">→</span></a>
+</div>
+<figure class="rv" style="margin:0">
+<div class="tabs" role="group" aria-label="Frame screens" data-views="frm" data-color="#4721C2">
+<button type="button" aria-pressed="true">Walkthrough</button><button type="button" aria-pressed="false">Breakdown</button><button type="button" aria-pressed="false">Shot list</button><button type="button" aria-pressed="false">Shot details</button>
+</div>
+<div class="shot" style="box-shadow:0 40px 70px -30px rgba(40,20,120,.5)"><div class="views" id="frm" style="aspect-ratio:4/3">
+<video class="on" src="/assets/frm-ipad-walkthrough.mp4" poster="/assets/frm-ipad-walkthrough-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Walkthrough of a Low Tide project in Frame on iPad" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:10px;transition:opacity .45s"></video>
+<img src="/assets/frm-ipad-breakdown.webp" alt="Scene breakdown in Frame on iPad, with cast, props, location and wardrobe" loading="lazy">
+<img src="/assets/frm-ipad-shotlist.webp" alt="The shot list for scene 1 of Low Tide in Frame on iPad" loading="lazy">
+<img src="/assets/frm-ipad-shot.webp" alt="Shot details in Frame on iPad, with the storyboard frame and camera settings" loading="lazy">
+</div></div>
+</figure>
+</div>
+</div>
+<div class="rv" style="margin-top:72px">
+<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:22px">
+<div><h3 style="font-size:clamp(26px,3vw,36px);letter-spacing:-0.035em">The storyboard for <i>Low Tide</i></h3>
+<p style="margin:8px 0 0;color:#55555F">Thirteen frames from our sample short, shot by shot.</p></div>
+<span style="font-size:14px;color:#8A8A94">Scroll <span aria-hidden="true">→</span></span>
+</div>
+<div class="strip" tabindex="0" aria-label="Low Tide storyboard frames">
+<figure><img src="/assets/sb-1A-pier.webp" alt="Storyboard: a pier running out into fog" loading="lazy"><figcaption><b>1A</b>Pier in fog</figcaption></figure>
+<figure><img src="/assets/sb-1B-recorder.webp" alt="Storyboard: hands on a field recorder" loading="lazy"><figcaption><b>1B</b>The needle jumps</figcaption></figure>
+<figure><img src="/assets/sb-1C-june-listens.webp" alt="Storyboard: June listens through headphones" loading="lazy"><figcaption><b>1C</b>June listens</figcaption></figure>
+<figure><img src="/assets/sb-1D-notice.webp" alt="Storyboard: a demolition notice tied to the railing" loading="lazy"><figcaption><b>1D</b>Demolition notice</figcaption></figure>
+<figure><img src="/assets/sb-1E-walks-away.webp" alt="Storyboard: June walks back along the pier" loading="lazy"><figcaption><b>1E</b>Walking back</figcaption></figure>
+<figure><img src="/assets/sb-2A-arlo-planing.webp" alt="Storyboard: Arlo planes the gunwale of a rowboat" loading="lazy"><figcaption><b>2A</b>Arlo planing</figcaption></figure>
+<figure><img src="/assets/sb-2B-workbench.webp" alt="Storyboard: June and Arlo at the workbench" loading="lazy"><figcaption><b>2B</b>The workbench</figcaption></figure>
+<figure><img src="/assets/sb-2C-arlo-listens.webp" alt="Storyboard: Arlo stops and listens" loading="lazy"><figcaption><b>2C</b>Arlo listens</figcaption></figure>
+<figure><img src="/assets/sb-4A-kitchen.webp" alt="Storyboard: Mae and June in the kitchen at night" loading="lazy"><figcaption><b>4A</b>Mae’s kitchen</figcaption></figure>
+<figure><img src="/assets/sb-6A-rowboat.webp" alt="Storyboard: the rowboat on open water at night" loading="lazy"><figcaption><b>6A</b>Open water</figcaption></figure>
+<figure><img src="/assets/sb-7A-sandbar.webp" alt="Storyboard: the sandbar at low tide" loading="lazy"><figcaption><b>7A</b>The sandbar</figcaption></figure>
+<figure><img src="/assets/sb-8A-bell.webp" alt="Storyboard: the bell" loading="lazy"><figcaption><b>8A</b>The bell</figcaption></figure>
+<figure><img src="/assets/sb-9A-mae.webp" alt="Storyboard: Mae on the pier at dawn" loading="lazy"><figcaption><b>9A</b>Mae on the pier</figcaption></figure>
+</div>
+</div>
+</div>
+
+<!-- SLATE -->
+<div id="slate" class="wrap" style="padding-top:130px;padding-bottom:140px">
+<div class="grid2">
+<figure class="rv" style="margin:0;background:#FBF3E8;border-radius:28px;padding:24px">
+<div class="tabs" role="group" aria-label="Slate screens" data-views="slt" data-color="#A0560A">
+<button type="button" aria-pressed="true">Stripboard</button><button type="button" aria-pressed="false">Production</button><button type="button" aria-pressed="false">Shoot day</button><button type="button" aria-pressed="false">Call sheet</button><button type="button" aria-pressed="false">Confirmations</button>
+</div>
+<div class="shot" style="box-shadow:0 30px 60px -28px rgba(80,40,0,.5)"><div class="views" id="slt">
+<img class="on" src="/assets/slt-ipad-stripboard.webp" alt="Slate stripboard on iPad, with Low Tide's scenes laid out across shoot days">
+<img src="/assets/slt-ipad-overview.webp" alt="The Low Tide production overview in Slate on iPad" loading="lazy">
+<img src="/assets/slt-ipad-day.webp" alt="A shoot day in Slate on iPad, with the shooting schedule and cast and crew calls" loading="lazy">
+<img src="/assets/slt-ipad-callsheet.webp" alt="The day 1 call sheet for Low Tide in Slate on iPad" loading="lazy">
+<img src="/assets/slt-ipad-confirmations.webp" alt="Call sheet confirmations in Slate on iPad" loading="lazy">
+</div></div>
+</figure>
+<div class="rv" style="display:flex;flex-direction:column;gap:18px">
+<div class="kicker"><img src="/assets/slt-icon-amber.webp" alt="">Slate <span class="pill" style="background:#FBEBD7;color:#A0560A">Coming soon</span></div>
+<h2>Plan the shoot. Send the call sheet.</h2>
+<p class="lead">Slate is the production office in your pocket. Bring in the script, lay the shoot out on a stripboard, and get everyone to set on time.</p>
+<ul class="feats">
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A0560A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>A stripboard.</b> Drag scenes onto days. Interior, exterior, day and night at a glance.</span></li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A0560A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Every minute of the day.</b> Call times, meals, moves and wrap, worked out as you plan.</span></li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A0560A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Call sheets and confirmations.</b> Email the call sheet, then tick people off as they reply.</span></li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A0560A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Reports.</b> Shooting schedule, day out of days and contact list as PDFs, with productions synced through iCloud Drive.</span></li>
+</ul>
+<a class="btn" href="mailto:enderasthra@gmail.com?subject=Tell%20me%20when%20Slate%20launches" style="align-self:flex-start;margin-top:8px;background:#A0560A;color:#fff">Get notified when it’s out <span aria-hidden="true">→</span></a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- BLACK -->
+<section style="background:#000;position:relative;z-index:3;border-radius:32px 32px 0 0;margin-top:-32px">
+<div class="wrap" style="padding-top:120px;padding-bottom:40px">
+<h2 class="rv" style="max-width:760px">Made for how filmmakers actually work.</h2>
+<div class="tiles" style="margin-top:40px">
+<div class="tile rv"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#84DCC6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="2"/><rect x="17" y="8" width="5" height="11" rx="1.5"/><path d="M6 18h6"/></svg><h3>Mac, iPhone and iPad</h3><p>Write at your desk, check shots on the scout, and run the day from your phone.</p></div>
+<div class="tile rv"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#84DCC6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 12 3.5 3.5 0 0 0 6 19z"/></svg><h3>Your iCloud, your work</h3><p>Sync goes through your own iCloud account. There’s no TwinFlags server reading your scripts.</p></div>
+<div class="tile rv"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#84DCC6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg><h3>No account needed</h3><p>Download and start. Every app works offline, on a plane or on set.</p></div>
+<div class="tile rv"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#84DCC6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg><h3>Free while we grow</h3><p>No trial, no catch. Tell us what to build next below.</p></div>
+</div>
+</div>
+
+<!-- REQUEST -->
+<div id="request" class="wrap" style="padding-top:80px;padding-bottom:100px">
+<form class="req rv" id="reqForm" novalidate>
+<div style="display:flex;flex-direction:column;gap:12px;max-width:720px">
+<span style="font-size:14px;color:#8F73FA;font-weight:600">Help us build it</span>
+<h2 style="font-size:clamp(30px,3.6vw,46px)">Request a feature, or report something broken.</h2>
+<p style="margin:0;color:#A1A1AA">Every request is read by the people who make the apps. Tell us what you need and we’ll take it from there.</p>
+</div>
+<div style="display:grid;gap:28px;margin-top:36px">
+<fieldset style="border:0;padding:0;margin:0"><legend style="padding:0;font-size:13px;font-weight:600;color:#A1A1AA;letter-spacing:.04em;margin-bottom:8px">Which app?</legend>
+<div class="chips">
+<label style="margin:0"><input type="radio" name="app" value="Screenwriting" checked><span><img src="/assets/cel-icon-triv.webp" alt="">Screenwriting</span></label>
+<label style="margin:0"><input type="radio" name="app" value="Frame"><span><img src="/assets/frm-icon-indigo.webp" alt="">Frame</span></label>
+<label style="margin:0"><input type="radio" name="app" value="Slate"><span><img src="/assets/slt-icon-amber.webp" alt="">Slate</span></label>
+<label style="margin:0"><input type="radio" name="app" value="Celluloid Suite"><span>The whole suite</span></label>
+</div></fieldset>
+<fieldset style="border:0;padding:0;margin:0"><legend style="padding:0;font-size:13px;font-weight:600;color:#A1A1AA;letter-spacing:.04em;margin-bottom:8px">What is it?</legend>
+<div class="chips">
+<label style="margin:0"><input type="radio" name="kind" value="Feature request" checked><span>A feature I’d like</span></label>
+<label style="margin:0"><input type="radio" name="kind" value="Bug report"><span>Something’s broken</span></label>
+<label style="margin:0"><input type="radio" name="kind" value="Idea"><span>Just an idea</span></label>
+</div></fieldset>
+<div><label for="reqText">Tell us about it</label>
+<textarea class="field" id="reqText" name="details" required placeholder="What would help you? If something broke, what were you doing when it happened?"></textarea></div>
+<div class="row">
+<div><label for="reqDevice">Device (optional)</label>
+<select class="field" id="reqDevice" name="device"><option value="">Choose…</option><option>Mac</option><option>iPhone</option><option>iPad</option><option>More than one</option></select></div>
+<div><label for="reqName">Your name (optional)</label>
+<input class="field" id="reqName" name="name" autocomplete="name" placeholder="So we know who to thank"></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+<button class="btn" type="submit" style="background:#fff;color:#0B0B0F">Send to TwinFlags <span aria-hidden="true">→</span></button>
+<span id="reqNote" role="status" style="font-size:14px;color:#8A8A94">Opens your email app with your note ready to send, so we can reply.</span>
+</div>
+</div>
+</form>
+</div>
+
+<div class="wrap" style="padding-bottom:40px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px">
+<div class="rv" style="display:flex;gap:14px"><img src="/assets/cel-icon-triv.webp" alt="" style="width:60px;height:60px;border-radius:14px"><img src="/assets/frm-icon-indigo.webp" alt="" style="width:60px;height:60px;border-radius:14px"><img src="/assets/slt-icon-amber.webp" alt="" style="width:60px;height:60px;border-radius:14px"></div>
+<h2 class="rv">Start writing tonight.</h2>
+<a class="btn rv" href="https://apps.apple.com/us/app/celluloid-screenwriting/id6833719575" style="background:#0A5E4A;color:#fff">Download Screenwriting</a>
+<span style="font-size:13px;color:#8A8A94">Screenwriting is out now for Mac, iPhone and iPad. Frame and Slate are coming soon.</span>
+</div>
+<footer class="wrap" style="padding-top:56px;padding-bottom:36px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;font-size:14px;color:#8A8A94;border-top:1px solid #1F1F26;margin-top:56px">
+<span style="display:flex;align-items:center;gap:12px"><svg height="18" viewBox="60 100 885 790" style="width:auto;display:block" aria-hidden="true"><g fill="#D2AE60"><rect x="470" y="110" width="48" height="770" rx="24"></rect><rect x="542" y="380" width="48" height="500" rx="24"></rect><path d="M452,150 L452,545 C410,425 290,340 70,292 C225,250 345,198 452,150 Z"></path><path d="M608,420 L608,690 C640,595 745,520 935,480 C805,463 700,448 608,420 Z"></path></g></svg>© 2026 TwinFlags</span>
+<div style="display:flex;flex-wrap:wrap;gap:24px"><a class="nl" href="/">Home</a><a class="nl" href="mailto:enderasthra@gmail.com">Contact</a><a class="nl" href="https://twinflags.github.io/celluloid-support/">Support</a><a class="nl" href="https://twinflags.github.io/celluloid-support/privacy.html">Privacy</a></div>
+</footer>
+</section>
+
+<script>
+// Screen switchers: buttons in a .tabs group show the matching image or video.
+document.querySelectorAll('.tabs[data-views]').forEach(function (group) {
+  var box = document.getElementById(group.dataset.views), color = group.dataset.color;
+  var buttons = group.querySelectorAll('button'), items = box.children;
+  function show(i) {
+    buttons.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i); b.style.background = k === i ? color : ''; });
+    Array.prototype.forEach.call(items, function (el, k) {
+      el.classList.toggle('on', k === i); el.style.opacity = k === i ? 1 : 0;
+      if (el.tagName === 'VIDEO') { k === i ? el.play().catch(function () {}) : el.pause(); }
+    });
+  }
+  buttons.forEach(function (b, i) { b.addEventListener('click', function () { show(i); }); });
+  show(0);
+});
+// Request panel: builds an email so the request reaches TwinFlags and they can reply.
+document.getElementById('reqForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = e.target, note = document.getElementById('reqNote'), text = f.details.value.trim();
+  if (!text) { note.textContent = 'Add a few words about what you need first.'; note.style.color = '#FF9B8A'; f.details.focus(); return; }
+  var app = f.app.value, kind = f.kind.value;
+  var body = text + '\n\n—\nApp: ' + app + '\nType: ' + kind + (f.device.value ? '\nDevice: ' + f.device.value : '') + (f.name.value.trim() ? '\nFrom: ' + f.name.value.trim() : '');
+  window.location.href = 'mailto:enderasthra@gmail.com?subject=' + encodeURIComponent('[' + app + '] ' + kind) + '&body=' + encodeURIComponent(body);
+  note.textContent = 'Your email app should open now. Thank you!'; note.style.color = '#84DCC6';
+});
+</script>
+</body>
+</html>
