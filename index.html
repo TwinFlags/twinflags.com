@@ -32,11 +32,14 @@ a{color:inherit;text-decoration:none}
 .tf-btn{transition:transform .2s,filter .2s}.tf-btn:hover{transform:translateY(-1px);filter:brightness(1.1)}
 .tf-card{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}.tf-card:hover{transform:translateY(-6px);box-shadow:0 24px 48px -24px rgba(20,10,60,.25)}
 .tf-nl:hover{color:#FFFFFF}
+footer .tf-nl{display:inline-flex;align-items:center;min-height:40px}
 @keyframes tfMarq{to{transform:translateX(-50%)}}
 @keyframes tfZoom{from{transform:scale(.88) translateY(40px);opacity:.3}to{transform:none;opacity:1}}
 @supports (animation-timeline: view()){.tf-zoom{animation:tfZoom linear both;animation-timeline:view();animation-range:entry 0% cover 45%}}
-@media (max-width: 640px){.tf-frside{display:none !important}.tf-frmain{width:64% !important}.tf-celmark{height:40px !important}.tf-celfig{padding:20px 16px 150px !important}.tf-celphone{width:110px !important;right:12px !important;bottom:-28px !important}.tf-navlinks{display:none !important}.tf-objs{height:520px !important}.tf-pxl{left:0 !important;top:330px !important}.tf-pxr{right:0 !important;top:10px !important}.tf-pxl img,.tf-pxr img{width:100px !important;height:100px !important;border-radius:23px !important}}
+@media (max-width: 640px){.tf-frside{display:none !important}.tf-frmain{width:64% !important}.tf-celmark{height:40px !important}.tf-celfig{padding:20px 16px 150px !important}.tf-celphone{width:110px !important;right:12px !important;bottom:-28px !important}.tf-navlinks{order:3;width:100%;display:flex !important;gap:4px 26px !important;margin-top:-6px;font-size:15px}.tf-objs{height:520px !important}.tf-pxl{left:0 !important;top:330px !important}.tf-pxr{right:0 !important;top:10px !important}.tf-pxl img,.tf-pxr img{width:100px !important;height:100px !important;border-radius:23px !important}}
 @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+
+@media (max-width:420px){nav[aria-label=Main]{padding-left:20px !important;padding-right:20px !important;gap:12px !important}nav[aria-label=Main]>a:last-child{padding:0 14px !important;font-size:14px !important;min-height:40px !important}nav[aria-label=Main] svg{height:26px}}
 </style>
 <script src="/assets/tf.js"></script>
 </head>

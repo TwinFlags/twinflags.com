@@ -33,8 +33,11 @@ a{color:inherit;text-decoration:none}
 .mw-btn{transition:transform .2s,filter .2s}.mw-btn:hover{transform:translateY(-1px);filter:brightness(1.1)}
 .mw-card{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}.mw-card:hover{transform:translateY(-6px);box-shadow:0 24px 48px -24px rgba(20,10,60,.22)}
 .mw-nl:hover{color:#FFFFFF}
-@media (max-width: 640px){.mw-navlinks{display:none !important}.mw-branch{grid-template-columns:1fr !important;gap:18px !important}}
+footer .mw-nl{display:inline-flex;align-items:center;min-height:40px}
+@media (max-width: 640px){.mw-navlinks{order:3;width:100%;display:flex !important;gap:4px 26px !important;margin-top:-6px;font-size:15px}.mw-branch{grid-template-columns:1fr !important;gap:18px !important}}
 @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+
+@media (max-width:420px){nav[aria-label=Main]{padding-left:20px !important;padding-right:20px !important;gap:12px !important}nav[aria-label=Main]>a:last-child{padding:0 14px !important;font-size:14px !important;min-height:40px !important}nav[aria-label=Main] svg{height:26px}}
 </style>
 <script src="/assets/tf.js"></script>
 </head>
