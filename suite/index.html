@@ -54,13 +54,21 @@ h2{font-size:clamp(34px,4.4vw,56px);line-height:1.05}
 .views{position:relative;aspect-ratio:1600/1199}
 .views img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
 .views img.on{opacity:1}
-.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:48px;position:relative}
-.step{background:#F4F4F6;border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:12px;position:relative}
-.step .n{font-size:13px;font-weight:600;color:#8A8A94;letter-spacing:.08em}
-.step img.ic{width:52px;height:52px;border-radius:12px;box-shadow:0 6px 16px -8px rgba(0,0,0,.3)}
-.step h3{font-size:24px;letter-spacing:-0.03em}
-.step p{margin:0;color:#55555F;font-size:15px}
-.file{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#33333B;background:#fff;border:1px solid #E3E3E8;border-radius:999px;padding:5px 12px;align-self:flex-start}
+.flow{display:grid;grid-template-columns:1fr 64px 1fr 64px 1fr;align-items:stretch;margin-top:56px}
+.step{border-radius:26px;padding:30px 30px 0;display:flex;flex-direction:column;gap:12px;overflow:hidden;min-width:0}
+.step .top{display:flex;align-items:center;justify-content:space-between}
+.step .n{font-size:12px;font-weight:700;letter-spacing:.14em}
+.step img.ic{width:44px;height:44px;border-radius:11px;box-shadow:0 6px 16px -8px rgba(0,0,0,.35)}
+.step h3{font-size:28px;letter-spacing:-0.035em;margin-top:6px}
+.step p{margin:0;color:#4A4A55;font-size:16px;line-height:1.5}
+.step .out{margin-top:6px;font-size:13px;font-weight:600;color:#55555F;display:flex;align-items:center;gap:8px}
+.step .peek{margin-top:auto;padding-top:22px}
+.step .peek div{border-radius:14px 14px 0 0;overflow:hidden;background:#121214;padding:6px 6px 0;box-shadow:0 -10px 40px -20px rgba(0,0,0,.35)}
+.step .peek img{width:100%;height:190px;object-fit:cover;object-position:left top;border-radius:9px 9px 0 0}
+.hand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#8A8A94}
+.hand span{width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid #E3E3E8;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px -12px rgba(0,0,0,.3)}
+.hand small{font-size:11px;font-weight:600;letter-spacing:.04em;text-align:center;line-height:1.3;max-width:64px}
+@media (max-width:900px){.flow{grid-template-columns:1fr;gap:0}.hand{flex-direction:row;padding:14px 0}.hand span{transform:rotate(90deg)}.hand small{max-width:none}}
 .strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 32px 24px;scrollbar-width:thin}
 .strip figure{margin:0;flex:0 0 min(78vw,340px);scroll-snap-align:start;background:#fff;border-radius:16px;padding:10px 10px 12px;box-shadow:0 18px 40px -26px rgba(20,10,60,.35)}
 .strip img{border-radius:9px;aspect-ratio:16/9;object-fit:cover;width:100%}
@@ -121,33 +129,35 @@ textarea.field{min-height:150px;resize:vertical}
 <section id="together" class="white">
 <div class="wrap" style="padding-top:112px;padding-bottom:120px">
 <div class="rv" style="text-align:center">
-<h2 style="max-width:820px;margin:0 auto">One script. Three apps. Each picks up where the last one stops.</h2>
-<p class="lead" style="margin:22px auto 0;font-size:18px">Every app opens the screenplay you wrote, so nothing gets retyped. Here’s how our sample short, <i>Low Tide</i>, goes from page to set.</p>
+<h2 style="max-width:760px;margin:0 auto">One script. Three apps.</h2>
+<p class="lead" style="margin:18px auto 0;font-size:19px">Each one picks up where the last one stops. Here’s how our sample short, <i>Low Tide</i>, goes from page to set.</p>
 </div>
 <div class="flow">
-<div class="step rv">
-<span class="n">01 · WRITE</span>
-<img class="ic" src="/assets/cel-icon-triv.webp" alt="">
+<div class="step rv" style="background:#E8F4EF">
+<div class="top"><span class="n" style="color:#0A5E4A">01 · WRITE</span><img class="ic" src="/assets/cel-icon-triv.webp" alt=""></div>
 <h3>Screenwriting</h3>
-<p>Write the screenplay. Scenes, characters, notes and research live together in a Project Book.</p>
-<span class="file"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0A5E4A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Exports a Project Book, Final Draft or Fountain</span>
+<p>Write the screenplay. Characters, notes and research live beside it in a Project Book.</p>
+<span class="out" style="color:#0A5E4A"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Project Book, Final Draft or Fountain</span>
+<div class="peek"><div><img src="/assets/cel-ipad-editor.webp" alt="The Low Tide screenplay in Screenwriting" loading="lazy"></div></div>
 </div>
-<div class="step rv">
-<span class="n">02 · SEE IT</span>
-<img class="ic" src="/assets/frm-icon-indigo.webp" alt="">
+<div class="hand" aria-hidden="true"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#33333B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><small>Opens the script</small></div>
+<div class="step rv" style="background:#EFEBFD">
+<div class="top"><span class="n" style="color:#4721C2">02 · SEE IT</span><img class="ic" src="/assets/frm-icon-indigo.webp" alt=""></div>
 <h3>Frame</h3>
-<p>Open the Project Book or script and Frame breaks it into scenes. Storyboard each one, then build the shot list.</p>
-<span class="file"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4721C2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Exports a shot book PDF</span>
+<p>Frame breaks the script into scenes. Storyboard each one, then build the shot list.</p>
+<span class="out" style="color:#4721C2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Shot book PDF for the crew</span>
+<div class="peek"><div><img src="/assets/frm-ipad-shotlist.webp" alt="The Low Tide shot list in Frame" loading="lazy"></div></div>
 </div>
-<div class="step rv">
-<span class="n">03 · SHOOT IT</span>
-<img class="ic" src="/assets/slt-icon-amber.webp" alt="">
+<div class="hand" aria-hidden="true"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#33333B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><small>Opens the script</small></div>
+<div class="step rv" style="background:#FBF1E4">
+<div class="top"><span class="n" style="color:#A0560A">03 · SHOOT IT</span><img class="ic" src="/assets/slt-icon-amber.webp" alt=""></div>
 <h3>Slate</h3>
-<p>Open the same script and its scenes land on a stripboard. Plan the days, send call sheets and track who has confirmed.</p>
-<span class="file"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A0560A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Exports call sheets, schedules and reports</span>
+<p>Scenes land on a stripboard. Plan the days, send call sheets, see who has confirmed.</p>
+<span class="out" style="color:#A0560A"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Call sheets, schedules and reports</span>
+<div class="peek"><div><img src="/assets/slt-ipad-stripboard.webp" alt="The Low Tide stripboard in Slate" loading="lazy"></div></div>
 </div>
 </div>
-<p class="rv" style="margin:28px auto 0;text-align:center;font-size:14px;color:#8A8A94;max-width:640px">The apps hand work to each other through files you choose to share, so each one also works on its own, with any Final Draft or Fountain script.</p>
+<p class="rv" style="margin:32px auto 0;text-align:center;font-size:14px;color:#8A8A94;max-width:680px">Nothing is locked in: each app also works on its own, with any Final Draft or Fountain script.</p>
 </div>
 
 <!-- SCREENWRITING -->
