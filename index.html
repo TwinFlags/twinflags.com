@@ -36,10 +36,22 @@ footer .tf-nl{display:inline-flex;align-items:center;min-height:40px}
 @keyframes tfMarq{to{transform:translateX(-50%)}}
 @keyframes tfZoom{from{transform:scale(.88) translateY(40px);opacity:.3}to{transform:none;opacity:1}}
 @supports (animation-timeline: view()){.tf-zoom{animation:tfZoom linear both;animation-timeline:view();animation-range:entry 0% cover 45%}}
-@media (max-width: 640px){.tf-frside{display:none !important}.tf-frmain{width:64% !important}.tf-celmark{height:40px !important}.tf-celfig{padding:20px 16px 150px !important}.tf-celphone{width:110px !important;right:12px !important;bottom:-28px !important}.tf-navlinks{order:3;width:100%;display:flex !important;gap:4px 26px !important;margin-top:-6px;font-size:15px}.tf-objs{height:520px !important}.tf-pxl{left:0 !important;top:330px !important}.tf-pxr{right:0 !important;top:10px !important}.tf-pxl img,.tf-pxr img{width:100px !important;height:100px !important;border-radius:23px !important}}
+@media (max-width: 640px){.tf-frside{display:none !important}.tf-frmain{width:64% !important}.tf-celmark{height:40px !important}.tf-celfig{padding:20px 16px 150px !important}.tf-celphone{width:110px !important;right:12px !important;bottom:-28px !important}.tf-navlinks{display:none !important}.tf-objs{height:520px !important}.tf-pxl{left:0 !important;top:330px !important}.tf-pxr{right:0 !important;top:10px !important}.tf-pxl img,.tf-pxr img{width:100px !important;height:100px !important;border-radius:23px !important}}
 @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
 
-@media (max-width:420px){nav[aria-label=Main]{padding-left:20px !important;padding-right:20px !important;gap:12px !important}nav[aria-label=Main]>a:last-child{padding:0 14px !important;font-size:14px !important;min-height:40px !important}nav[aria-label=Main] svg{height:26px}}
+
+.tf-burger{display:none;width:44px;height:44px;align-items:center;justify-content:center;border-radius:10px;border:1px solid #2C2C33;background:#1A1A1E;color:#fff;cursor:pointer;padding:0}
+.tf-burger svg path{stroke:currentColor;stroke-width:1.8;stroke-linecap:round;fill:none;transition:transform .25s,opacity .2s;transform-origin:10px 10px}
+.tf-burger[aria-expanded=true] .l1{transform:translateY(4px) rotate(45deg)}.tf-burger[aria-expanded=true] .l2{opacity:0}.tf-burger[aria-expanded=true] .l3{transform:translateY(-4px) rotate(-45deg)}
+@media (max-width:640px){
+nav[aria-label=Main]{padding:16px 20px !important;gap:0 !important;position:relative;z-index:50}
+nav[aria-label=Main]>div,nav[aria-label=Main]>a:last-of-type{display:none !important}
+nav[aria-label=Main] .tf-burger{display:inline-flex}
+nav[aria-label=Main].open{background:#000}
+nav[aria-label=Main].open>div{display:flex !important;flex-direction:column;order:3;width:100%;gap:0 !important;margin-top:14px;border-top:1px solid #1F1F26;padding-top:6px}
+nav[aria-label=Main].open>div a{min-height:50px !important;font-size:18px !important;border-bottom:1px solid #16161B}
+nav[aria-label=Main].open>a:last-of-type{display:flex !important;order:4;width:100%;justify-content:center;min-height:48px !important;margin:16px 0 6px}
+}
 </style>
 <script src="/assets/tf.js"></script>
 </head>
@@ -59,6 +71,7 @@ footer .tf-nl{display:inline-flex;align-items:center;min-height:40px}
 <a class="tf-nl" href="/manyways/" style="min-height: 44px; display: inline-flex; align-items: center">Project ManyWays</a>
 </div>
 <a class="tf-btn" href="#download" style="background: #1A1A1E; border: 1px solid #2C2C33; padding: 0 18px; min-height: 44px; border-radius: 10px; display: inline-flex; align-items: center; font-size: 15px; font-weight: 500">Download</a>
+<button class="tf-burger" type="button" aria-label="Menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path class="l1" d="M3 6h14"/><path class="l2" d="M3 10h14"/><path class="l3" d="M3 14h14"/></svg></button>
 </nav>
 </header>
 
@@ -286,6 +299,12 @@ window.Component = class Component extends DCLogic {
     };
   }
 }
+</script>
+<script>
+document.addEventListener('click',function(e){var b=e.target.closest('.tf-burger'),n=document.querySelector('nav[aria-label=Main]');if(!n)return;
+if(b){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Menu');return}
+if(n.classList.contains('open')&&(e.target.closest('nav a')||!e.target.closest('nav'))){n.classList.remove('open');var k=n.querySelector('.tf-burger');k.setAttribute('aria-expanded',false);k.setAttribute('aria-label','Menu')}});
+document.addEventListener('keydown',function(e){var n=document.querySelector('nav.open');if(e.key==='Escape'&&n){n.classList.remove('open');var k=n.querySelector('.tf-burger');k.setAttribute('aria-expanded',false);k.focus()}});
 </script>
 </body>
 </html>

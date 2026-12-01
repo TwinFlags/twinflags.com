@@ -102,10 +102,22 @@ textarea.field{min-height:150px;resize:vertical}
 .hero .glow{position:absolute;left:50%;top:54%;width:820px;height:460px;transform:translate(-50%,-50%);border-radius:50%;filter:blur(110px);opacity:.3;background:radial-gradient(circle at 25% 50%,#0A5E4A,transparent 60%),radial-gradient(circle at 50% 50%,#4721C2,transparent 60%),radial-gradient(circle at 75% 50%,#A0560A,transparent 60%);pointer-events:none}
 .hero .fg{position:relative;z-index:1}
 @media (max-width:640px){.hero .bg{inset:2% -60%;justify-content:space-between;-webkit-mask-image:linear-gradient(#000 0,#000 18%,transparent 34%,transparent 72%,#000 88%);mask-image:linear-gradient(#000 0,#000 18%,transparent 34%,transparent 72%,#000 88%)}.hero .row img{height:120px}.hero .glow{width:420px;height:420px}}
-@media (max-width:640px){.wrap{padding:0 20px}.strip{padding:4px 20px 24px}.navlinks a{min-height:40px;display:inline-flex;align-items:center}.navlinks{order:3;width:100%;display:flex !important;gap:4px 26px !important;margin-top:-6px;font-size:15px}}
+@media (max-width:640px){.wrap{padding:0 20px}.strip{padding:4px 20px 24px}.navlinks{display:none !important}}
 @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
 
-@media (max-width:420px){nav[aria-label=Main]{padding-left:20px !important;padding-right:20px !important;gap:12px !important}nav[aria-label=Main]>a:last-child{padding:0 14px !important;font-size:14px !important;min-height:40px !important}nav[aria-label=Main] svg{height:26px}}
+
+.tf-burger{display:none;width:44px;height:44px;align-items:center;justify-content:center;border-radius:10px;border:1px solid #2C2C33;background:#1A1A1E;color:#fff;cursor:pointer;padding:0}
+.tf-burger svg path{stroke:currentColor;stroke-width:1.8;stroke-linecap:round;fill:none;transition:transform .25s,opacity .2s;transform-origin:10px 10px}
+.tf-burger[aria-expanded=true] .l1{transform:translateY(4px) rotate(45deg)}.tf-burger[aria-expanded=true] .l2{opacity:0}.tf-burger[aria-expanded=true] .l3{transform:translateY(-4px) rotate(-45deg)}
+@media (max-width:640px){
+nav[aria-label=Main]{padding:16px 20px !important;gap:0 !important;position:relative;z-index:50}
+nav[aria-label=Main]>div,nav[aria-label=Main]>a:last-of-type{display:none !important}
+nav[aria-label=Main] .tf-burger{display:inline-flex}
+nav[aria-label=Main].open{background:#000}
+nav[aria-label=Main].open>div{display:flex !important;flex-direction:column;order:3;width:100%;gap:0 !important;margin-top:14px;border-top:1px solid #1F1F26;padding-top:6px}
+nav[aria-label=Main].open>div a{min-height:50px !important;font-size:18px !important;border-bottom:1px solid #16161B}
+nav[aria-label=Main].open>a:last-of-type{display:flex !important;order:4;width:100%;justify-content:center;min-height:48px !important;margin:16px 0 6px}
+}
 </style>
 </head>
 <body>
@@ -120,6 +132,7 @@ textarea.field{min-height:150px;resize:vertical}
 <a class="nl" href="/manyways/">Project ManyWays</a>
 </div>
 <a class="btn" href="#request" style="background:#1A1A1E;border:1px solid #2C2C33;font-weight:500">Request a feature</a>
+<button class="tf-burger" type="button" aria-label="Menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path class="l1" d="M3 6h14"/><path class="l2" d="M3 10h14"/><path class="l3" d="M3 14h14"/></svg></button>
 </nav>
 </header>
 
@@ -384,6 +397,12 @@ document.getElementById('reqForm').addEventListener('submit', function (e) {
   window.location.href = 'mailto:enderasthra@gmail.com?subject=' + encodeURIComponent('[' + app + '] ' + kind) + '&body=' + encodeURIComponent(body);
   note.textContent = 'Your email app should open now. Thank you!'; note.style.color = '#84DCC6';
 });
+</script>
+<script>
+document.addEventListener('click',function(e){var b=e.target.closest('.tf-burger'),n=document.querySelector('nav[aria-label=Main]');if(!n)return;
+if(b){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Menu');return}
+if(n.classList.contains('open')&&(e.target.closest('nav a')||!e.target.closest('nav'))){n.classList.remove('open');var k=n.querySelector('.tf-burger');k.setAttribute('aria-expanded',false);k.setAttribute('aria-label','Menu')}});
+document.addEventListener('keydown',function(e){var n=document.querySelector('nav.open');if(e.key==='Escape'&&n){n.classList.remove('open');var k=n.querySelector('.tf-burger');k.setAttribute('aria-expanded',false);k.focus()}});
 </script>
 </body>
 </html>
