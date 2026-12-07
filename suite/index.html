@@ -92,7 +92,7 @@ textarea.field{min-height:150px;resize:vertical}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
 .hero{position:relative;overflow:hidden;margin-top:-88px;padding-top:144px !important}
 .hero .edge{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#08090A 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 78%,#08090A 100%);z-index:0}
-.hero .bg{position:absolute;inset:-10% -20%;display:flex;flex-direction:column;justify-content:center;gap:26px;transform:rotate(-7deg);pointer-events:none;
+.hero .bg{position:absolute;inset:-10% -20%;z-index:-1;display:flex;flex-direction:column;justify-content:center;gap:26px;transform:rotate(-7deg);pointer-events:none;
   -webkit-mask-image:radial-gradient(ellipse 38% 40% at 50% 50%,transparent 0,transparent 45%,#000 100%);mask-image:radial-gradient(ellipse 38% 40% at 50% 50%,transparent 0,transparent 45%,#000 100%);opacity:.42}
 .hero .row{display:flex;gap:26px;width:max-content;animation:drift 240s linear infinite}
 .hero .row.r2{animation-direction:reverse;animation-duration:280s}
@@ -120,6 +120,7 @@ nav[aria-label=Main].open>a:last-of-type{display:flex !important;order:4;width:1
 }
 </style>
 <link rel="stylesheet" href="/assets/tf-linear.css">
+<link rel="stylesheet" href="/assets/tf-site.css">
 </head>
 <body>
 
@@ -138,7 +139,8 @@ nav[aria-label=Main].open>a:last-of-type{display:flex !important;order:4;width:1
 </header>
 
 <!-- HERO -->
-<section class="hero" style="padding-top:56px;padding-bottom:150px;text-align:center">
+<section class="hero x-herobg" style="padding-top:56px;padding-bottom:150px;text-align:center">
+<div class="x-stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="bg" aria-hidden="true"><div class="row"><img src="/assets/sb-1A-pier.webp" alt=""><img src="/assets/cel-ipad-editor.webp" alt=""><img src="/assets/sb-2A-arlo-planing.webp" alt=""><img src="/assets/frm-ipad-shotlist.webp" alt=""><img src="/assets/sb-1C-june-listens.webp" alt=""><img src="/assets/slt-ipad-stripboard.webp" alt=""><img src="/assets/sb-6A-rowboat.webp" alt=""><img src="/assets/frm-ipad-breakdown.webp" alt=""><img src="/assets/sb-1A-pier.webp" alt=""><img src="/assets/cel-ipad-editor.webp" alt=""><img src="/assets/sb-2A-arlo-planing.webp" alt=""><img src="/assets/frm-ipad-shotlist.webp" alt=""><img src="/assets/sb-1C-june-listens.webp" alt=""><img src="/assets/slt-ipad-stripboard.webp" alt=""><img src="/assets/sb-6A-rowboat.webp" alt=""><img src="/assets/frm-ipad-breakdown.webp" alt=""></div><div class="row r2"><img src="/assets/slt-ipad-callsheet.webp" alt=""><img src="/assets/sb-4A-kitchen.webp" alt=""><img src="/assets/cel-ipad-character.webp" alt=""><img src="/assets/sb-8A-bell.webp" alt=""><img src="/assets/frm-ipad-shot.webp" alt=""><img src="/assets/sb-1D-notice.webp" alt=""><img src="/assets/slt-ipad-day.webp" alt=""><img src="/assets/sb-9A-mae.webp" alt=""><img src="/assets/slt-ipad-callsheet.webp" alt=""><img src="/assets/sb-4A-kitchen.webp" alt=""><img src="/assets/cel-ipad-character.webp" alt=""><img src="/assets/sb-8A-bell.webp" alt=""><img src="/assets/frm-ipad-shot.webp" alt=""><img src="/assets/sb-1D-notice.webp" alt=""><img src="/assets/slt-ipad-day.webp" alt=""><img src="/assets/sb-9A-mae.webp" alt=""></div></div>
 <div class="glow" aria-hidden="true"></div>
 <div class="edge" aria-hidden="true"></div>

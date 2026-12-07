@@ -1,98 +1,83 @@
 ---
-version: 1
+version: 2
 name: TwinFlags
-description: "A near-black, product-first canvas for TwinFlags (the Celluloid Suite and Project ManyWays). Adapted from the Linear DESIGN.md in VoltAgent/awesome-design-md: one dark canvas, a four-step gray surface ladder, hairline borders, tight negative tracking on display type, and a single chromatic accent: TwinFlags gold (#D2AE60), the color of the twin-flags mark. App screenshots do the heavy lifting; the chrome stays quiet."
+description: "Dark, product-first chrome for TwinFlags (the Celluloid Suite and Project ManyWays). Adapted from the Raycast DESIGN.md in VoltAgent/awesome-design-md: the marketing page reads like the apps themselves. Near-black canvas, a faint surface ladder, hairline borders, Inter with ss03, a white primary button, floating app windows and a command-palette hero. The one signature moment is a band of diagonal TwinFlags-gold stripes across the top of each hero."
 
 colors:
-  primary: "#D2AE60"        # TwinFlags gold, from the logo mark
-  on-primary: "#0B0A07"
-  primary-hover: "#E2C27C"
-  primary-focus: "#D2AE60"
-  ink: "#F7F8F8"
-  ink-muted: "#D0D6E0"
-  ink-subtle: "#8A8F98"
-  ink-tertiary: "#62666D"
-  canvas: "#08090A"
-  surface-1: "#101113"
-  surface-2: "#16171A"
-  surface-3: "#1B1C1F"
-  hairline: "#23252A"
-  hairline-strong: "#2E3036"
-  success: "#27A644"        # status dots only
+  primary: "#FFFFFF"          # the primary button: white, black text
+  primary-pressed: "#E8E8E8"
+  on-primary: "#000000"
+  ink: "#F4F4F6"
+  body: "#CDCDCD"
+  mute: "#9C9C9D"
+  ash: "#6A6B6C"
+  stone: "#434345"
+  canvas: "#07080A"
+  surface: "#0D0D0D"
+  surface-elevated: "#101111"
+  surface-card: "#121212"
+  hairline: "#242728"
+  hairline-soft: "rgba(255,255,255,0.08)"
+  hairline-strong: "rgba(255,255,255,0.16)"
+  gold: "#D2AE60"             # TwinFlags mark
+  stripe-start: "#F6D98E"     # hero stripe band, light end
+  stripe-end: "#7A5418"       # hero stripe band, deep end
+  live: "#59D499"             # "Out now" dot only
+  key-bg-start: "#1A1A1A"
+  key-bg-end: "#0D0D0D"
 
 typography:
-  family-sans: "Inter, -apple-system, 'SF Pro Display', system-ui, sans-serif"
-  family-mono: "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace"
-  display-xl: { size: "clamp(44px, 6.4vw, 80px)", weight: 600, lineHeight: 1.05, tracking: "-0.04em" }
-  display-lg: { size: "clamp(34px, 4.4vw, 56px)", weight: 600, lineHeight: 1.08, tracking: "-0.035em" }
-  display-md: { size: "clamp(30px, 3.6vw, 44px)", weight: 600, lineHeight: 1.12, tracking: "-0.03em" }
-  card-title: { size: 20px, weight: 500, lineHeight: 1.25, tracking: "-0.02em" }
-  body-lg:    { size: 18px, weight: 400, lineHeight: 1.55, tracking: "-0.01em" }
-  body:       { size: 16px, weight: 400, lineHeight: 1.55 }
-  body-sm:    { size: 14px, weight: 400, lineHeight: 1.5 }
-  caption:    { size: 12px, weight: 400, lineHeight: 1.4 }
-  button:     { size: 14px, weight: 500 }
-  eyebrow:    { size: 13px, weight: 500, tracking: "0.02em" }
+  family: "Inter, -apple-system, 'SF Pro Display', system-ui, sans-serif"
+  features: '"calt", "kern", "liga", "ss03"'
+  mono: "'JetBrains Mono', ui-monospace, Menlo, monospace"
+  display-xl: { size: "clamp(48px, 7.4vw, 96px)", weight: 600, lineHeight: 1.02, tracking: "-0.03em" }
+  display-lg: { size: "clamp(36px, 4.8vw, 64px)", weight: 600, lineHeight: 1.08, tracking: "-0.025em" }
+  heading:    { size: 20px, weight: 500, lineHeight: 1.4, tracking: "0.01em" }
+  body-lg:    { size: 18px, weight: 400, lineHeight: 1.6 }
+  body:       { size: 16px, weight: 400, lineHeight: 1.6 }
+  body-sm:    { size: 14px, weight: 400, lineHeight: 1.6 }
+  caption:    { size: 12px, weight: 400, lineHeight: 1.5, tracking: "0.03em" }
+  button:     { size: 14px, weight: 500, tracking: "0.01em" }
 
-rounded: { xs: 4px, sm: 6px, md: 8px, lg: 12px, xl: 16px, pill: 9999px }
-spacing: { base: 4px, card: 24px, section: 120px, container: 1200px }
+rounded: { xs: 4px, sm: 6px, md: 8px, lg: 10px, xl: 16px, full: 9999px }
+spacing: { card: 24px, section: 160px, container: 1200px }
 ---
 
 ## Overview
 
-TwinFlags makes calm, precise tools: the Celluloid Suite for filmmakers and Project ManyWays for classrooms. The site should feel like the apps: quiet, exact, and out of the way. This system is adapted from Linear's marketing system, rebranded around the TwinFlags mark.
+The TwinFlags site should feel like opening one of the apps. Following Raycast's lead, the marketing page *is* the product: real app screens float in glass-edged windows, and the hero is a command palette for the whole Celluloid Suite. Everything sits on one continuous near-black canvas.
 
-- **One dark canvas.** Every page sits on `canvas` (#08090A). No white sections, no light mode.
-- **One accent.** TwinFlags gold (`primary`) appears only on the logo mark, the single primary button in a view, focus rings and the occasional emphasized word. Never as a section or card fill.
-- **Gray does the rest.** Hierarchy comes from the surface ladder (`surface-1` to `surface-3`) and 1px `hairline` borders, not from color or shadow.
-- **Screenshots are the protagonist.** App UI sits in `surface-1` panels with `rounded.xl` corners and a hairline border.
-- **App icons and the ManyWays mark keep their own colors.** They are product artwork, like screenshots. Interface chrome (badges, buttons, tabs, eyebrows) never borrows their colors.
+- **One dark mode.** `canvas` from top to bottom. No white sections.
+- **White is the action color.** The primary button is a white, 8px-radius button with black text. Everything else is monochrome.
+- **Gold is the brand moment, not a button color.** TwinFlags gold appears in the logo, in the diagonal **stripe band** at the top of each hero, and in a soft glow under hero windows. The stripe band is used once per page.
+- **Hairlines, not shadows, on cards.** Cards step up the surface ladder (`surface` → `surface-elevated` → `surface-card`) with 1px `hairline` borders. Floating app windows are the one place depth is allowed.
+- **Product color lives in product art.** App icons, app screenshots and the ManyWays butterfly keep their own colors. Chrome never borrows them.
 
-## Colors
+## Signature components
 
-| Token | Value | Use |
-|---|---|---|
-| primary | #D2AE60 | Logo mark, the one primary CTA per view, focus ring, rare emphasis |
-| on-primary | #0B0A07 | Text on gold buttons (dark text keeps contrast on gold) |
-| primary-hover | #E2C27C | Hovered primary button |
-| canvas | #08090A | Page background |
-| surface-1 | #101113 | Cards, screenshot panels, inputs |
-| surface-2 | #16171A | Secondary buttons, selected tabs, badges, hovered cards |
-| surface-3 | #1B1C1F | Menus, nested panels |
-| hairline | #23252A | Card borders, dividers |
-| hairline-strong | #2E3036 | Button borders, selected tab borders |
-| ink | #F7F8F8 | Headlines, emphasized body |
-| ink-muted | #D0D6E0 | Nav links, badge text |
-| ink-subtle | #8A8F98 | Body copy, captions, footer |
-| ink-tertiary | #62666D | Footnotes, tickers, disabled |
-| success | #27A644 | "Out now" status dot only |
+- **stripe-band**: three to five long diagonal bars (about -18°) in a `stripe-start` → `stripe-end` gradient, blurred slightly at the edges and fading into the canvas. Top of the hero only.
+- **app-window**: a floating window frame with macOS traffic-light dots, a title, a 1px `hairline-strong` border, `rounded.xl`, and a gold-tinted glow beneath. Holds a real screenshot.
+- **command-palette**: `surface` card, `rounded.xl`, a search row ("Search the Celluloid Suite…"), rows with a 20px app icon, a label, a quiet subtitle and a keycap shortcut at the right. The active row lifts to `surface-card`. The footer shows `⌘ K` and `↵` keycaps.
+- **keycap**: 20px tall, `rounded.xs`, 12px text, `key-bg-start` → `key-bg-end` gradient, 1px `hairline`, inset top highlight.
+- **button-primary**: white, black text, 14px/500, 8px radius, 40px tall.
+- **button-secondary**: transparent with a 1px `hairline-strong` border, white text. Hover fills `surface-elevated`.
+- **pill-tabs**: segmented control on `surface`; the active pill is `surface-card` with white text.
+- **bento tile**: `surface`, 1px `hairline`, `rounded.lg`–`xl`, 24–28px padding, product art bleeding off one edge.
+- **badge**: `surface-elevated`, 12px, 4px radius; a 6px `live` dot for "Out now", an `ash` dot for "Coming soon".
 
 ## Typography
 
-Inter (400/500/600) replaces Linear's proprietary sans. Display type runs at 600 with negative tracking (about -4% at hero size); body stays at 400. No 700+ weights. Mono is reserved for screenplay and slate-style tickers.
-
-## Components
-
-- **button-primary**: `primary` background, `on-primary` text, 14px/500, 8px radius, 40–44px tall, 0 16px padding. Hover lifts to `primary-hover`. At most one per view.
-- **button-secondary**: `surface-2` background, `ink` text, 1px `hairline-strong` border, same shape.
-- **button-tertiary**: text only, `ink-muted`, arrow suffix.
-- **card**: `surface-1`, 1px `hairline`, `rounded.lg` 12px, 24px padding. Hover: border goes to `hairline-strong`, no lift, no glow.
-- **screenshot-panel**: `surface-1`, 1px `hairline`, `rounded.xl` 16px, 24px padding.
-- **badge / status pill**: `surface-2`, `ink-muted`, 12px, pill radius, 2px 8px; a 6px `success` dot for "Out now", `ink-tertiary` dot for "Coming soon".
-- **segmented tabs**: pill tabs; default `ink-subtle` on transparent, selected `surface-2` + `ink` + `hairline-strong` border.
-- **eyebrow**: 13px/500, `ink-subtle`, optional leading gold 6px dot.
-- **top-nav**: canvas, 64px tall, gold mark + wordmark left, links in `ink-muted`, one secondary button right.
-- **footer**: canvas, hairline top rule, `ink-subtle` 14px.
+Inter with `font-feature-settings: "calt","kern","liga","ss03"` site-wide (the ss03 alternate `g`). Display runs at 600 with light negative tracking; body and buttons sit at 0 to +0.01em. Mono is for screenplay tickers and shot labels.
 
 ## Do
 
-- Use gold once per view. If two buttons sit together, one is primary and the rest are secondary.
-- Separate sections with space (120px) and hairlines, not with color blocks or rounded white panels.
-- Keep motion subtle: fades and short rises. No colored glows.
+- Keep one white primary button per view. Use secondary buttons for the rest.
+- Lead every app section with a big, real screenshot in an app-window.
+- Use keycaps for shortcuts and app-palette hints.
 
 ## Don't
 
-- Don't add a second accent (no per-app greens, purples or ambers in the chrome).
-- Don't use gradients, spotlight cards or colored shadows.
-- Don't pill-round CTAs or set display type above 600.
-- Don't copy Linear's name, logo or lavender: this is the TwinFlags brand.
+- Don't use gold as a button fill or text color in body copy.
+- Don't repeat the stripe band below the hero.
+- Don't add drop shadows to cards, or pad cards beyond 28px.
+- Don't use Raycast's name, logo, red stripes or command copy. This is the TwinFlags brand.

@@ -1,14 +1,14 @@
-/* TwinFlags design system (see /DESIGN.md). Adapted from Linear: one dark canvas, gray surfaces, hairlines, one gold accent. */
+/* TwinFlags design system base (see /DESIGN.md). Adapted from Raycast: near-black canvas, surface ladder, hairlines, white primary, gold brand moments. */
 :root{
-  --tf-primary:#D2AE60;--tf-on-primary:#0B0A07;--tf-primary-hover:#E2C27C;
-  --tf-canvas:#08090A;--tf-s1:#101113;--tf-s2:#16171A;--tf-s3:#1B1C1F;
-  --tf-hl:#23252A;--tf-hl2:#2E3036;
-  --tf-ink:#F7F8F8;--tf-muted:#D0D6E0;--tf-sub:#8A8F98;--tf-ter:#62666D;
+  --tf-primary:#FFFFFF;--tf-on-primary:#000000;--tf-primary-hover:#E8E8E8;--tf-gold:#D2AE60;
+  --tf-canvas:#07080A;--tf-s1:#0D0D0D;--tf-s2:#121212;--tf-s3:#181919;
+  --tf-hl:#242728;--tf-hl2:rgba(255,255,255,.16);
+  --tf-ink:#F4F4F6;--tf-muted:#CDCDCD;--tf-sub:#9C9C9D;--tf-ter:#6A6B6C;
 }
 html,body{background:var(--tf-canvas) !important;color:var(--tf-ink)}
-body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display',system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
-::selection{background:rgba(210,174,96,.3)}
-:focus-visible{outline:2px solid rgba(210,174,96,.7) !important;outline-offset:2px}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display',system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:"calt","kern","liga","ss03"}
+::selection{background:rgba(210,174,96,.35)}
+:focus-visible{outline:2px solid rgba(255,255,255,.7) !important;outline-offset:2px}
 h1,h2,h3{font-weight:600 !important}
 
 /* Buttons: compact, 8px, no lift, no glow */
@@ -31,9 +31,9 @@ h1,h2,h3{font-weight:600 !important}
 nav[aria-label=Main].open{background:var(--tf-canvas) !important}
 
 /* Badges */
-.tf-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--tf-muted);background:var(--tf-s2);border:1px solid var(--tf-hl);padding:2px 9px;border-radius:999px;letter-spacing:0;line-height:1.6}
+.tf-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--tf-muted);background:var(--tf-s2);border:1px solid var(--tf-hl);padding:2px 9px;border-radius:4px;letter-spacing:.01em;line-height:1.6}
 .tf-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--tf-ter)}
-.tf-badge.live::before{background:#27A644}
+.tf-badge.live::before{background:#59D499}
 
 /* Softer entrance: no blur */
 @keyframes tfIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}

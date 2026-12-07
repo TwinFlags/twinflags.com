@@ -20,283 +20,298 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<style>
-body{margin:0;background:#08090A}
-a{color:inherit;text-decoration:none}
-@keyframes tfFloatA{0%,100%{transform:translateY(0) rotate(-9deg)}50%{transform:translateY(-16px) rotate(-6deg)}}
-@keyframes tfFloatB{0%,100%{transform:translateY(0) rotate(8deg)}50%{transform:translateY(-12px) rotate(5deg)}}
-@keyframes tfBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
-@keyframes tfIn{from{opacity:0;filter:blur(14px);transform:translateY(28px)}to{opacity:1;filter:none;transform:none}}
-.tf-in{animation:tfIn .9s cubic-bezier(.2,.7,.2,1) both}
-@supports (animation-timeline: view()){.tf-rv{animation:tfIn linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}
-.tf-btn{transition:transform .2s,filter .2s}.tf-btn:hover{transform:translateY(-1px);filter:brightness(1.1)}
-.tf-card{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}.tf-card:hover{transform:translateY(-6px);box-shadow:0 24px 48px -24px rgba(0,0,0,.25)}
-.tf-nl:hover{color:#F7F8F8}
-footer .tf-nl{display:inline-flex;align-items:center;min-height:40px}
-@keyframes tfMarq{to{transform:translateX(-50%)}}
-@keyframes tfZoom{from{transform:scale(.88) translateY(40px);opacity:.3}to{transform:none;opacity:1}}
-@supports (animation-timeline: view()){.tf-zoom{animation:tfZoom linear both;animation-timeline:view();animation-range:entry 0% cover 45%}}
-@media (max-width: 640px){.tf-frside{display:none !important}.tf-frmain{width:64% !important}.tf-celmark{height:40px !important}.tf-celfig{padding:20px 16px 150px !important}.tf-celphone{width:110px !important;right:12px !important;bottom:-28px !important}.tf-navlinks{display:none !important}.tf-objs{height:520px !important}.tf-pxl{left:0 !important;top:330px !important}.tf-pxr{right:0 !important;top:10px !important}.tf-pxl img,.tf-pxr img{width:100px !important;height:100px !important;border-radius:23px !important}}
-@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
-
-
-.tf-burger{display:none;width:44px;height:44px;align-items:center;justify-content:center;border-radius:8px;border:1px solid #2E3036;background:#16171A;color:#F7F8F8;cursor:pointer;padding:0}
-.tf-burger svg path{stroke:currentColor;stroke-width:1.8;stroke-linecap:round;fill:none;transition:transform .25s,opacity .2s;transform-origin:10px 10px}
-.tf-burger[aria-expanded=true] .l1{transform:translateY(4px) rotate(45deg)}.tf-burger[aria-expanded=true] .l2{opacity:0}.tf-burger[aria-expanded=true] .l3{transform:translateY(-4px) rotate(-45deg)}
-@media (max-width:640px){
-nav[aria-label=Main]{padding:16px 20px !important;gap:0 !important;position:relative;z-index:50}
-nav[aria-label=Main]>div,nav[aria-label=Main]>a:last-of-type{display:none !important}
-nav[aria-label=Main] .tf-burger{display:inline-flex}
-nav[aria-label=Main].open{background:#08090A}
-nav[aria-label=Main].open>div{display:flex !important;flex-direction:column;order:3;width:100%;gap:0 !important;margin-top:14px;border-top:1px solid #23252A;padding-top:6px}
-nav[aria-label=Main].open>div a{min-height:50px !important;font-size:18px !important;border-bottom:1px solid #23252A}
-nav[aria-label=Main].open>a:last-of-type{display:flex !important;order:4;width:100%;justify-content:center;min-height:48px !important;margin:16px 0 6px}
-}
-</style>
 <link rel="stylesheet" href="/assets/tf-linear.css">
+<link rel="stylesheet" href="/assets/tf-site.css">
+<style>
+.hw{grid-area:1/1;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.hero-stage{position:relative;max-width:1100px;margin:80px auto 0;padding-bottom:40px}
+.hero-win{width:86%;margin:0 auto;transform:perspective(2000px) rotateX(10deg);transform-origin:50% 100%}
+.hero-pal{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);z-index:3}
+.hero-stage .hero-phone{position:absolute;right:0;bottom:60px;width:clamp(110px,15%,170px);z-index:2}
+@media (max-width:760px){.hero-win{width:100%;transform:none}.hero-pal{position:relative;left:auto;bottom:auto;transform:none;margin:-40px auto 0}}
+.big-shot{position:relative;max-width:1080px;margin:56px auto 0}
+.big-shot .x-phone{position:absolute;right:-24px;bottom:-36px;width:clamp(100px,15%,170px);z-index:2}
+.frm-stage{position:relative;height:clamp(420px,52vw,600px);display:flex;align-items:flex-start;justify-content:center;gap:clamp(16px,4vw,56px);padding-top:clamp(32px,5vw,64px);overflow:hidden}
+.big-shot .frm-stage .x-phone{flex:none;position:relative;right:auto;bottom:auto}
+.big-shot .frm-stage .frm-side{width:clamp(150px,20vw,230px);opacity:.5;margin-top:80px}
+.big-shot .frm-stage .frm-main{width:clamp(200px,26vw,290px)}
+.shot-wrap{position:relative}
+.shot-wrap .x-glow{width:70%;height:50%;top:25%;opacity:.45}
+.mw-panel{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center;padding:clamp(28px,5vw,64px)}
+@media (max-width:760px){.big-shot .frm-stage .frm-side{display:none}.big-shot .frm-stage .frm-main{width:62%}.mw-panel{grid-template-columns:1fr}.hero-phone{right:8px;bottom:-24px}.big-shot .x-phone{right:8px;bottom:-24px}.frm-side{display:none}.frm-main{width:58%}}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 24px;padding:40px 0 48px;font-size:13px;color:var(--tf-sub)}
+.foot a{min-height:40px;display:inline-flex;align-items:center}
+.x-tile .bleed{position:absolute;border-radius:12px 0 0 0;border:1px solid rgba(255,255,255,.1);border-right:0;border-bottom:0;overflow:hidden;box-shadow:0 -20px 60px -20px rgba(0,0,0,.8)}
+</style>
 <script src="/assets/tf.js"></script>
 </head>
 <body>
 <div id="app"><noscript><p style="color:#F7F8F8;font-family:sans-serif;padding:40px">TwinFlags makes the Celluloid Suite (Screenwriting, Frame and Slate) and Project ManyWays. Please enable JavaScript to view this site, or email <a href="mailto:enderasthra@gmail.com" style="color:#D0D6E0">enderasthra@gmail.com</a>.</p></noscript></div>
 <template id="page">
-<div style="background: #08090A; color: #F7F8F8; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif; font-size: 17px; line-height: 1.55; overflow: hidden">
+<div style="position: relative; overflow: hidden">
 
-<!-- NAV -->
-<header style="position: relative; z-index: 5">
-<nav aria-label="Main" style="max-width: 1240px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="/" aria-label="TwinFlags home" style="display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 20px; letter-spacing: -0.03em">
-<svg height="30" viewBox="60 100 885 790" style="width: auto; display: block" role="img" aria-label="TwinFlags"><g fill="{{logoMain}}"><rect x="470" y="110" width="48" height="770" rx="24"></rect><rect x="542" y="380" width="48" height="500" rx="24"></rect><path d="M452,150 L452,545 C410,425 290,340 70,292 C225,250 345,198 452,150 Z"></path><path d="M608,420 L608,690 C640,595 745,520 935,480 C805,463 700,448 608,420 Z"></path></g></svg>
+<header class="x-nav">
+<nav aria-label="Main">
+<a href="/" class="x-brand" aria-label="TwinFlags home">
+<svg height="22" viewBox="60 100 885 790" style="width: auto; display: block" role="img" aria-label="TwinFlags"><g fill="{{logoMain}}"><rect x="470" y="110" width="48" height="770" rx="24"></rect><rect x="542" y="380" width="48" height="500" rx="24"></rect><path d="M452,150 L452,545 C410,425 290,340 70,292 C225,250 345,198 452,150 Z"></path><path d="M608,420 L608,690 C640,595 745,520 935,480 C805,463 700,448 608,420 Z"></path></g></svg>
 <span aria-hidden="true">TwinFlags</span></a>
-<div class="tf-navlinks" style="display: flex; flex-wrap: wrap; gap: 4px 30px; font-size: 15px; color: #D0D6E0">
-<a class="tf-nl" href="/suite/" style="min-height: 44px; display: inline-flex; align-items: center">Celluloid Suite</a>
-<a class="tf-nl" href="/manyways/" style="min-height: 44px; display: inline-flex; align-items: center">Project ManyWays</a>
+<div class="x-links tf-navlinks">
+<a class="tf-nl" href="/suite/">Celluloid Suite</a>
+<a class="tf-nl" href="/manyways/">Project ManyWays</a>
+<a class="tf-nl" href="/suite/#request">Request a feature</a>
 </div>
-<a class="tf-btn tf-secondary" href="#download" style="background: #16171A; border: 1px solid #2E3036; padding: 0 18px; min-height: 44px; border-radius: 8px; display: inline-flex; align-items: center; font-size: 15px; font-weight: 500">Download</a>
+<a class="tf-btn x-btn-glass" href="#download">Download</a>
 <button class="tf-burger" type="button" aria-label="Menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path class="l1" d="M3 6h14"/><path class="l2" d="M3 10h14"/><path class="l3" d="M3 14h14"/></svg></button>
 </nav>
 </header>
 
 <!-- HERO -->
-<section style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 0; text-align: center; display: flex; flex-direction: column; align-items: center">
-<div class="tf-in" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; font-size: 14px; color: #D0D6E0">
-<span style="display: inline-flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#16171A"></circle><path d="M4.8 8.2l2 2 4.4-4.4" fill="none" stroke="#8A8F98" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Free for filmmakers</span>
-<span style="display: inline-flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#16171A"></circle><path d="M4.8 8.2l2 2 4.4-4.4" fill="none" stroke="#8A8F98" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>iPhone, iPad and Mac</span>
-</div>
-<h1 class="tf-in" style="margin: 28px 0 0; font-weight: 600; font-size: clamp(46px, 6.6vw, 88px); line-height: 1.04; letter-spacing: -0.045em; max-width: 960px; animation-delay: .1s">Software for<br><span style="display: inline-grid; text-align: center">
-<sc-for list="{{ heroWords }}" as="hw" hint-placeholder-count="4"><span aria-hidden="{{ hw.hidden }}" style="{{ hw.style }}">{{ hw.text }}</span></sc-for>
+<section style="position: relative; padding: 104px 0 0">
+<div class="x-stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="x-wrap" style="position: relative; z-index: 1; text-align: center; display: flex; flex-direction: column; align-items: center">
+<a class="x-chip tf-in" href="#frame"><b>New</b>Celluloid: Frame is out now<span aria-hidden="true">→</span></a>
+<h1 class="x-h1 tf-in" style="margin-top: 32px; animation-delay: .08s"><span class="x-grad">Software for</span><br><span style="display: inline-grid">
+<sc-for list="{{ heroWords }}" as="hw" hint-placeholder-count="4"><span class="hw x-gold" aria-hidden="{{ hw.hidden }}" style="{{ hw.style }}">{{ hw.text }}</span></sc-for>
 </span></h1>
-<p class="tf-in" style="margin: 22px 0 0; font-size: 19px; color: #8A8F98; max-width: 540px; animation-delay: .18s">The Celluloid Suite: Screenwriting for the script, Frame for every shot. Built by a filmmaker, for filmmakers.</p>
-<div class="tf-in" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; animation-delay: .26s">
-<a class="tf-btn tf-primary" href="https://apps.apple.com/us/app/celluloid-screenwriting/id6833719575" style="background: #D2AE60; color: #0B0A07; font-weight: 600; font-size: 15px; padding: 0 20px; min-height: 46px; border-radius: 8px; display: inline-flex; align-items: center; gap: 10px">Get Celluloid: Screenwriting <span aria-hidden="true">→</span></a>
-<a class="tf-btn tf-secondary" href="https://apps.apple.com/us/app/celluloid-frame/id6834674231" style="background: #16171A; color: #F7F8F8; font-weight: 600; font-size: 15px; padding: 0 20px; min-height: 46px; border-radius: 8px; display: inline-flex; align-items: center; gap: 8px">Get Celluloid: Frame <span aria-hidden="true">→</span></a>
+<p class="x-lead tf-in" style="margin-top: 28px; max-width: 560px; animation-delay: .16s">The Celluloid Suite: <b>Screenwriting</b> for the script, <b>Frame</b> for every shot. Built by a filmmaker, for filmmakers.</p>
+<div class="tf-in" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 36px; animation-delay: .24s">
+<a class="tf-btn tf-primary" href="https://apps.apple.com/us/app/celluloid-screenwriting/id6833719575"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>Get Celluloid: Screenwriting</a>
+<a class="tf-btn x-btn-glass" href="https://apps.apple.com/us/app/celluloid-frame/id6834674231">Get Celluloid: Frame <span aria-hidden="true">→</span></a>
 </div>
-
-<!-- floating objects -->
-<div class="tf-in tf-objs" onMouseMove="{{onHeroMove}}" onMouseLeave="{{onHeroLeave}}" style="position: relative; width: 100%; max-width: 940px; height: 580px; margin-top: 56px; animation-delay: .35s">
-<div class="tf-pxl" style="{{pxLeft}}"><img src="/assets/cel-icon-triv.webp" alt="Celluloid app icon" style="position: relative; display: block; width: 190px; height: 190px; border-radius: 44px; box-shadow: 0 40px 70px -30px rgba(0,0,0,.45); animation: tfFloatA 7s ease-in-out infinite; z-index: 2"></div>
-<div style="{{pxMid}}"><div style="position: relative; width: 250px; animation: tfBob 6s ease-in-out infinite; z-index: 1">
-<div style="background: #16171A; border-radius: 17% / 7.8%; padding: 9px; box-shadow: 0 0 0 1px #2E3036, 0 60px 100px -30px rgba(0,0,0,.5)">
-<img src="/assets/cel-iphone-editor.webp" alt="Celluloid screenplay editor on iPhone" style="display: block; width: 100%; border-radius: 14% / 6.4%">
+<div class="tf-in x-mono" style="margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; animation-delay: .3s"><span>Free for filmmakers</span><span>·</span><span>iPhone, iPad and Mac</span></div>
 </div>
-</div></div>
-<div class="tf-pxr" style="{{pxRight}}"><img src="/assets/frm-icon-indigo.webp" alt="Frame app icon" style="position: relative; display: block; width: 190px; height: 190px; border-radius: 44px; box-shadow: 0 40px 70px -30px rgba(0,0,0,.55); animation: tfFloatB 8s ease-in-out infinite; z-index: 2"></div>
+<div class="x-wrap" style="position: relative; z-index: 1">
+<div class="hero-stage tf-in" style="animation-delay: .38s">
+<div class="x-window hero-win"><div class="bar"><i></i><i></i><i></i><span>Celluloid: Screenwriting</span></div><div class="scr"><img src="/assets/cel-mac-editor.webp" alt="Celluloid screenplay editor on Mac" style="display: block; width: 100%"></div></div>
+<div class="x-palette hero-pal" role="navigation" aria-label="Jump to an app">
+<div class="q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><b>Low Tide</b><span class="caret" aria-hidden="true"></span><span style="margin-left: auto; font-size: 12px">Search the Celluloid Suite</span></div>
+<div class="grp">Celluloid Suite</div>
+<sc-for list="{{ palRows }}" as="r" hint-placeholder-count="3"><a class="{{ r.cls }}" href="{{ r.href }}"><img src="{{ r.icon }}" alt="">{{ r.label }} <small>{{ r.sub }}</small><span class="r"><kbd class="x-key">⌘</kbd><kbd class="x-key">{{ r.key }}</kbd></span></a></sc-for>
+<div class="grp">TwinFlags</div>
+<a class="row" href="/manyways/"><svg width="22" height="22" viewBox="40 110 920 800" aria-hidden="true"><path d="M516,492 C474,269 694,124 872,236 C833,407 700,447 516,492Z" fill="#8F73FA"/><path d="M484,492 C526,269 306,124 128,236 C167,407 300,447 484,492Z" fill="#F2C263"/><path d="M500,520 C620,560 700,700 640,840 C540,800 480,660 500,520Z" fill="#FFA0B0"/><path d="M500,520 C380,560 300,700 360,840 C460,800 520,660 500,520Z" fill="#8FE3C9"/></svg>Project ManyWays <small>Nonprofit</small><span class="r"><kbd class="x-key">↵</kbd></span></a>
+<div class="ft"><svg height="14" viewBox="60 100 885 790" aria-hidden="true"><g fill="#D2AE60"><rect x="470" y="110" width="48" height="770" rx="24"></rect><rect x="542" y="380" width="48" height="500" rx="24"></rect><path d="M452,150 L452,545 C410,425 290,340 70,292 C225,250 345,198 452,150 Z"></path><path d="M608,420 L608,690 C640,595 745,520 935,480 C805,463 700,448 608,420 Z"></path></g></svg>Open <kbd class="x-key">↵</kbd><span style="width: 1px; height: 14px; background: #242728; margin: 0 4px"></span>Actions <kbd class="x-key">⌘</kbd><kbd class="x-key">K</kbd></div>
+</div>
+<div class="hero-phone x-phone x-hide-sm"><img src="/assets/cel-iphone-editor.webp" alt="Celluloid screenplay editor on iPhone"></div>
+</div>
+</div>
+<div class="x-ticker x-mono" aria-hidden="true" style="margin-top: 112px">
+<div><span>{{tickerA}}</span><span>{{tickerA}}</span></div>
+<div style="color: #3E4046"><span>{{tickerB}}</span><span>{{tickerB}}</span></div>
 </div>
 </section>
 
-<!-- TICKER -->
-<div aria-hidden="true" style="position: relative; z-index: 2; padding: 28px 0 96px; display: flex; flex-direction: column; gap: 14px; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 13px; letter-spacing: .06em; white-space: nowrap; overflow: hidden">
-<div style="display: flex; width: max-content; animation: tfMarq 38s linear infinite; color: #62666D"><span>{{tickerA}}</span><span>{{tickerA}}</span></div>
-<div style="display: flex; width: max-content; animation: tfMarq 46s linear infinite reverse; color: #3E4046"><span>{{tickerB}}</span><span>{{tickerB}}</span></div>
+<!-- SUITE BENTO -->
+<section class="x-section" id="suite">
+<div class="x-wrap">
+<div class="x-split tf-rv">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 640px">
+<span class="x-eyebrow"><i></i>The Celluloid Suite</span>
+<h2 class="x-h2 x-grad">Three apps. One way from the page to the set.</h2>
 </div>
+<a class="tf-btn x-btn-glass" href="/suite/">See how they work together <span aria-hidden="true">→</span></a>
+</div>
+<div class="x-bento" style="margin-top: 48px">
+<a href="#celluloid" class="x-tile x-span4 x-row2 tf-rv" style="min-height: 500px; padding-right: 45%">
+<img class="x-ic" src="/assets/cel-icon-triv.webp" alt="">
+<span class="x-mono" style="margin-top: 16px">01 · Write</span>
+<h3>Screenwriting</h3>
+<p>Write the screenplay on Mac, iPhone and iPad. It formats itself as you type.</p>
+<span class="tf-badge live" style="align-self: flex-start; margin-top: 6px">Out now</span>
+<span class="x-go">Explore <span aria-hidden="true">→</span></span>
+<div class="bleed x-hide-sm" style="left: 48%; top: 64px; width: 72%"><img src="/assets/cel-ipad-editor.webp" alt="" style="width: 100%"></div>
+</a>
+<a href="#frame" class="x-tile x-span2 tf-rv">
+<img class="x-ic" src="{{frmIcon}}" alt="">
+<span class="x-mono" style="margin-top: 16px">02 · See it</span>
+<h3 style="display: flex; align-items: center; gap: 10px">Frame <span class="tf-badge live">Out now</span></h3>
+<p>Storyboards and shot lists for Mac, iPhone and iPad.</p>
+<span class="x-go">Explore <span aria-hidden="true">→</span></span>
+</a>
+<a href="#slate" class="x-tile x-span2 tf-rv">
+<img class="x-ic" src="/assets/slt-icon-amber.webp" alt="">
+<span class="x-mono" style="margin-top: 16px">03 · Shoot it</span>
+<h3 style="display: flex; align-items: center; gap: 10px">Slate <span class="tf-badge">Coming soon</span></h3>
+<p>Shoot schedules and call sheets for Mac, iPhone and iPad.</p>
+<span class="x-go">Explore <span aria-hidden="true">→</span></span>
+</a>
+<div class="x-tile x-span3 tf-rv" style="min-height: 200px; justify-content: flex-end">
+<span class="x-h3 x-gold" style="font-size: 56px; line-height: 1">$0</span>
+<h3>Free, for now</h3>
+<p>No trial, no catch. Download and start.</p>
+</div>
+<div class="x-tile x-span3 tf-rv" style="min-height: 200px; justify-content: flex-end; align-items: flex-start">
+<img src="/assets/cel-wordmark.webp" alt="Celluloid" style="height: 44px; width: auto; filter: invert(1); opacity: .9">
+<span style="display: flex; gap: 8px; margin: 10px 0 6px"><img src="/assets/cel-icon-triv.webp" alt="" style="width: 28px; height: 28px; border-radius: 7px"><img src="/assets/frm-icon-indigo.webp" alt="" style="width: 28px; height: 28px; border-radius: 7px"><img src="/assets/slt-icon-amber.webp" alt="" style="width: 28px; height: 28px; border-radius: 7px"></span>
+<p>Each app picks up where the last one stops.</p>
+</div>
+</div>
+</div>
+</section>
 
-<!-- WHITE -->
-<section class="tf-rule" style="background: #08090A; color: #F7F8F8; position: relative; z-index: 3">
-<div style="max-width: 1240px; margin: 0 auto; padding: 112px 32px 40px; text-align: center">
-<h2 class="tf-rv" style="margin: 0 auto; font-weight: 600; font-size: clamp(34px, 4.4vw, 56px); line-height: 1.05; letter-spacing: -0.04em; max-width: 760px">Three apps. One way from the page to the set.</h2>
-<a class="tf-btn tf-rv" href="/suite/" style="margin-top: 22px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; color: #F7F8F8; background: #101113; padding: 0 18px; min-height: 44px; border-radius: 8px">See how they work together <span aria-hidden="true">→</span></a>
-</div>
-<div style="max-width: 1240px; margin: 0 auto; padding: 40px 32px 120px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; align-items: center">
-<a href="#celluloid" class="tf-card tf-rv" style="background: #101113; border: 1px solid #23252A; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 8px; min-height: 220px; box-sizing: border-box">
-<img src="{{celIcon}}" alt="" style="width: 56px; height: 56px; border-radius: 13px; box-shadow: 0 6px 16px -8px rgba(0,0,0,.3)">
-<span style="margin-top: auto; font-weight: 600; font-size: 20px; letter-spacing: -0.01em">Screenwriting</span>
-<span style="font-size: 14px; color: #8A8F98">Write the screenplay on Mac, iPhone and iPad.</span>
-</a>
-<div class="tf-card tf-rv" style="background: #101113; border: 1px solid #23252A; border-radius: 12px; min-height: 280px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; overflow: hidden; padding: 24px; box-sizing: border-box">
-<img src="/assets/cel-wordmark.webp" alt="Celluloid" style="width: 86%; max-width: 230px; filter: invert(1)">
-<span style="font-size: 15px; font-weight: 600; letter-spacing: 0.42em; text-transform: uppercase; color: #8A8F98; margin-right: -0.42em">Suite</span>
-<span style="display: flex; gap: 10px; margin-top: 10px"><img src="/assets/cel-icon-triv.webp" alt="" style="width: 30px; height: 30px; border-radius: 7px"><img src="/assets/frm-icon-indigo.webp" alt="" style="width: 30px; height: 30px; border-radius: 7px"><img src="/assets/slt-icon-amber.webp" alt="" style="width: 30px; height: 30px; border-radius: 7px"></span>
-</div>
-<a href="#frame" class="tf-card tf-rv" style="background: #101113; border: 1px solid #23252A; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 8px; min-height: 220px; box-sizing: border-box">
-<img src="{{frmIcon}}" alt="" style="width: 56px; height: 56px; border-radius: 13px; box-shadow: 0 6px 16px -8px rgba(0,0,0,.3)">
-<span style="margin-top: auto; display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 18px; font-weight: 500; letter-spacing: -0.02em">Frame <span class="tf-badge live">Out now</span></span>
-<span style="font-size: 14px; color: #8A8F98">Storyboards and shot lists for Mac, iPhone and iPad.</span>
-</a>
-<a href="#slate" class="tf-card tf-rv" style="background: #101113; border: 1px solid #23252A; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 8px; min-height: 220px; box-sizing: border-box">
-<img src="/assets/slt-icon-amber.webp" alt="" style="width: 56px; height: 56px; border-radius: 13px; box-shadow: 0 6px 16px -8px rgba(0,0,0,.3)">
-<span style="margin-top: auto; display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 18px; font-weight: 500; letter-spacing: -0.02em">Slate <span class="tf-badge">Coming soon</span></span>
-<span style="font-size: 14px; color: #8A8F98">Shoot schedules and call sheets for Mac, iPhone and iPad.</span>
-</a>
-<div class="tf-card tf-rv" style="background: #101113; border: 1px solid #23252A; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 8px; min-height: 220px; box-sizing: border-box">
-<span style="width: 56px; height: 56px; border-radius: 13px; background: #101113; color: #D0D6E0; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"></path></svg></span>
-<span style="margin-top: auto; font-weight: 600; font-size: 18px; font-weight: 500; letter-spacing: -0.02em">Free, for now</span>
-<span style="font-size: 14px; color: #8A8F98">No trial, no catch. Download and start.</span>
+<!-- SCREENWRITING -->
+<section class="x-section" id="celluloid">
+<div class="x-wrap">
+<div class="x-head tf-rv">
+<span class="x-eyebrow" style="gap: 10px"><img src="{{celIcon}}" alt="" style="width: 22px; height: 22px; border-radius: 6px">Celluloid: Screenwriting</span>
+<h2 class="x-h2 x-grad">Write without the software getting in the way.</h2>
+<p class="x-lead" style="max-width: 620px">The writing app in the Celluloid Suite, for Mac, iPhone and iPad. Your screenplay formats itself as you type, your characters live right beside the page, and every project gets a cover of its own.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; align-items: center; margin-top: 8px">
+<a class="tf-btn x-btn-glass" href="https://apps.apple.com/us/app/celluloid-screenwriting/id6833719575">Get Screenwriting <span aria-hidden="true">→</span></a>
 </div>
 </div>
-
-<!-- CELLULOID -->
-<div id="celluloid" style="max-width: 1240px; margin: 0 auto; padding: 40px 32px 140px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 56px; align-items: center">
-<div class="tf-rv" style="display: flex; flex-direction: column; gap: 18px">
-<div class="tf-celhead" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px"><img src="{{celIcon}}" alt="" style="width: 52px; height: 52px; border-radius: 12px"><img class="tf-celmark" src="/assets/cel-wordmark.webp" alt="Celluloid" style="height: 52px; width: auto; filter: invert(1)"><span style="font-size: 22px; font-weight: 600; color: #D0D6E0">Screenwriting</span></div>
-<h2 style="margin: 0; font-weight: 600; font-size: clamp(34px, 4vw, 52px); line-height: 1.05; letter-spacing: -0.04em">Write without the software getting in the way.</h2>
-<p style="margin: 0; color: #8A8F98; max-width: 470px; ">The writing app in the Celluloid Suite, for Mac, iPhone and iPad. Your screenplay formats itself as you type, your characters live right beside the page, and every project gets a cover of its own.</p>
-<a class="tf-btn tf-secondary" href="https://apps.apple.com/us/app/celluloid-screenwriting/id6833719575" style="align-self: flex-start; margin-top: 6px; background: #16171A; color: #F7F8F8; font-weight: 600; font-size: 15px; padding: 0 20px; min-height: 46px; border-radius: 8px; display: inline-flex; align-items: center; gap: 10px">Get Screenwriting <span aria-hidden="true">→</span></a>
-</div>
-<figure class="tf-rv tf-celfig" style="margin: 0; background: #101113; border: 1px solid #23252A; border-radius: 16px; padding: 28px 28px 64px; display: flex; flex-direction: column; gap: 20px; position: relative">
-<div role="group" aria-label="Celluloid screens" style="display: flex; gap: 6px; font-size: 13px; font-weight: 600">
-<sc-for list="{{ celViews }}" as="v" hint-placeholder-count="2"><button type="button" onClick="{{ v.pick }}" aria-pressed="{{ v.on }}" style="{{ v.style }}">{{ v.label }}</button></sc-for>
+<div class="big-shot tf-rv shot-wrap">
+<div class="x-glow" aria-hidden="true"></div>
+<div style="display: flex; justify-content: center; margin-bottom: 20px; gap: 12px; align-items: center">
+<div class="x-tabs" role="group" aria-label="Celluloid screens"><sc-for list="{{ celViews }}" as="v" hint-placeholder-count="2"><button type="button" onClick="{{ v.pick }}" aria-pressed="{{ v.on }}">{{ v.label }}</button></sc-for></div>
 <span style="{{celAutoNote}}">Auto-playing</span>
 </div>
-<div class="tf-zoom" style="position: relative; border-radius: 12px; overflow: hidden; box-shadow: 0 30px 60px -28px rgba(0,0,0,.55); aspect-ratio: 2732 / 2048; background: #08090A">
-<img src="/assets/cel-ipad-editor.webp" alt="Celluloid screenplay editor on iPad" style="{{macA}}">
-<img src="/assets/cel-ipad-character.webp" alt="Celluloid character profile on iPad" style="{{macB}}">
+<div class="x-window"><div class="bar"><i></i><i></i><i></i><span>Low Tide — Screenwriting</span></div><div class="scr" style="aspect-ratio: 1600 / 1199; background: #FFFFFF">
+<img class="x-layer" src="/assets/cel-ipad-editor.webp" alt="Celluloid screenplay editor on iPad" style="{{macA}}">
+<img class="x-layer" src="/assets/cel-ipad-character.webp" alt="Celluloid character profile on iPad" style="{{macB}}">
+</div></div>
+<div class="x-phone"><div style="aspect-ratio: 600 / 1304">
+<img class="x-layer" src="/assets/cel-iphone-editor.webp" alt="Celluloid screenplay editor on iPhone" style="{{phoneA}}">
+<img class="x-layer" src="/assets/cel-iphone-character-v2.webp" alt="Celluloid character profile on iPhone" style="{{phoneB}}">
+</div></div>
 </div>
-<div class="tf-celphone" style="position: absolute; right: -14px; bottom: -36px; width: 150px; background: #16171A; border-radius: 17% / 7.8%; padding: 6px; box-shadow: 0 30px 50px -20px rgba(0,0,0,.5)">
-<div style="position: relative; border-radius: 14% / 6.4%; overflow: hidden; aspect-ratio: 600 / 1304">
-<img src="/assets/cel-iphone-editor.webp" alt="Celluloid screenplay editor on iPhone" style="{{phoneA}}">
-<img src="/assets/cel-iphone-character-v2.webp" alt="Celluloid character profile on iPhone" style="{{phoneB}}">
+<div class="x-feats tf-rv">
+<div><b>Formats as you type</b><span>Scene headings, action, character cues and dialogue fall into place.</span></div>
+<div><b>Characters beside the page</b><span>Every character lives right next to the script.</span></div>
+<div><b>A cover for every project</b><span>Each screenplay gets a cover of its own.</span></div>
 </div>
 </div>
-</figure>
-</div>
+</section>
 
 <!-- FRAME -->
-<div id="frame" style="max-width: 1240px; margin: 0 auto; padding: 0 32px 150px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 56px; align-items: center">
-<figure class="tf-rv" style="margin: 0; background: #101113; border: 1px solid #23252A; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; align-items: center; gap: 24px">
-<div role="group" aria-label="Frame screens" style="align-self: stretch; display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; font-weight: 600">
-<sc-for list="{{ frmViews }}" as="v" hint-placeholder-count="3"><button type="button" onClick="{{ v.pick }}" aria-pressed="{{ v.on }}" style="{{ v.style }}">{{ v.label }}</button></sc-for>
+<section class="x-section" id="frame">
+<div class="x-wrap">
+<div class="x-head tf-rv">
+<span class="x-eyebrow" style="gap: 10px"><img src="{{frmIcon}}" alt="" style="width: 22px; height: 22px; border-radius: 6px">Celluloid: Frame <span class="tf-badge live">Out now</span></span>
+<h2 class="x-h2 x-grad">See every shot before you’re on set.</h2>
+<p class="x-lead" style="max-width: 640px">The next app in the Celluloid Suite: storyboards and shot lists for Mac, iPhone and iPad. Break a project into scenes and shots, then sketch the frame, import a reference or grab one with the camera, and keep your camera package with the project.</p>
+<a class="tf-btn x-btn-glass" href="https://apps.apple.com/us/app/celluloid-frame/id6834674231" style="margin-top: 8px">Get Frame <span aria-hidden="true">→</span></a>
 </div>
-<div style="display: flex; align-items: flex-end; justify-content: center; gap: 18px; width: 100%">
-<div class="tf-frside" aria-hidden="true" style="width: 32%; max-width: 170px; background: #101113; border-radius: 17% / 7.8%; padding: 6px; transform: rotate(-5deg) translateY(16px); opacity: .9">
-<img src="/assets/frm-shotlist.webp" alt="" style="display: block; width: 100%; border-radius: 14% / 6.4%">
+<div class="big-shot tf-rv shot-wrap">
+<div class="x-glow" aria-hidden="true"></div>
+<div style="display: flex; justify-content: center; margin-bottom: 20px">
+<div class="x-tabs" role="group" aria-label="Frame screens"><sc-for list="{{ frmViews }}" as="v" hint-placeholder-count="3"><button type="button" onClick="{{ v.pick }}" aria-pressed="{{ v.on }}">{{ v.label }}</button></sc-for></div>
 </div>
-<div class="tf-frmain" style="width: 46%; max-width: 250px; background: #16171A; border-radius: 17% / 7.8%; padding: 8px; box-shadow: 0 40px 70px -28px rgba(0,0,0,.5); position: relative; z-index: 1">
-<div style="position: relative; border-radius: 14% / 6.4%; overflow: hidden; aspect-ratio: 600 / 1304; background: #101113">
-<img src="/assets/frm-boards.webp" alt="Storyboard frames for a scene in Frame on iPhone" style="{{frmA}}">
-<img src="/assets/frm-shot.webp" alt="Frame shot details with draw, import and camera" style="{{frmB}}">
-<img src="/assets/frm-library.webp" alt="A Frame project with its camera package and scenes on iPhone" style="{{frmC}}">
-</div>
-</div>
-<div class="tf-frside" aria-hidden="true" style="width: 32%; max-width: 170px; background: #101113; border-radius: 17% / 7.8%; padding: 6px; transform: rotate(5deg) translateY(16px); opacity: .9">
-<video src="/assets/frm-iphone-walkthrough.mp4" poster="/assets/frm-iphone-walkthrough-poster.webp" autoplay muted loop playsinline preload="metadata" style="display: block; width: 100%; aspect-ratio: 590 / 1282; object-fit: cover; border-radius: 14% / 6.4%"></video>
-</div>
-</div>
-</figure>
-<div class="tf-rv" style="display: flex; flex-direction: column; gap: 18px">
-<div style="display: flex; align-items: center; gap: 14px"><img src="{{frmIcon}}" alt="" style="width: 52px; height: 52px; border-radius: 12px"><span style="font-weight: 600; font-size: 30px; letter-spacing: -0.03em">Frame</span><span class="tf-badge live">Out now</span></div>
-<h2 style="margin: 0; font-weight: 600; font-size: clamp(34px, 4vw, 52px); line-height: 1.05; letter-spacing: -0.04em">See every shot before you’re on set.</h2>
-<p style="margin: 0; color: #8A8F98; max-width: 470px">The next app in the Celluloid Suite: storyboards and shot lists for Mac, iPhone and iPad. Break a project into scenes and shots, then sketch the frame, import a reference or grab one with the camera, and keep your camera package with the project.</p>
-<a class="tf-btn tf-secondary" href="https://apps.apple.com/us/app/celluloid-frame/id6834674231" style="align-self: flex-start; margin-top: 6px; background: #16171A; color: #F7F8F8; font-weight: 600; font-size: 15px; padding: 0 20px; min-height: 46px; border-radius: 8px; display: inline-flex; align-items: center; gap: 10px">Get Frame <span aria-hidden="true">→</span></a>
+<div class="x-tile" style="padding: 0; min-height: 0; overflow: hidden">
+<div class="x-grid" aria-hidden="true" style="-webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 100%, #000 20%, transparent 75%); mask-image: radial-gradient(ellipse 60% 70% at 50% 100%, #000 20%, transparent 75%)"></div>
+<div class="frm-stage">
+<div class="x-phone frm-side" aria-hidden="true"><img src="/assets/frm-shotlist.webp" alt=""></div>
+<div class="x-phone frm-main"><div style="aspect-ratio: 600 / 1304; background: #F2F2F7">
+<img class="x-layer" src="/assets/frm-boards.webp" alt="Storyboard frames for a scene in Frame on iPhone" style="{{frmA}}">
+<img class="x-layer" src="/assets/frm-shot.webp" alt="Frame shot details with draw, import and camera" style="{{frmB}}">
+<img class="x-layer" src="/assets/frm-library.webp" alt="A Frame project with its camera package and scenes on iPhone" style="{{frmC}}">
+</div></div>
+<div class="x-phone frm-side" aria-hidden="true"><video src="/assets/frm-iphone-walkthrough.mp4" poster="/assets/frm-iphone-walkthrough-poster.webp" autoplay muted loop playsinline preload="metadata" style="display: block; width: 100%; aspect-ratio: 590 / 1282; object-fit: cover"></video></div>
 </div>
 </div>
+</div>
+<div class="x-feats tf-rv">
+<div><b>Scenes and shots</b><span>Break a project down, scene by scene, shot by shot.</span></div>
+<div><b>Sketch, import or shoot</b><span>Draw the frame, bring in a reference, or grab one with the camera.</span></div>
+<div><b>Your camera package</b><span>Bodies and lenses stay with the project.</span></div>
+</div>
+</div>
+</section>
 
 <!-- SLATE -->
-<div id="slate" style="max-width: 1240px; margin: 0 auto; padding: 0 32px 150px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 56px; align-items: center">
-<div class="tf-rv" style="display: flex; flex-direction: column; gap: 18px">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px"><img src="/assets/slt-icon-amber.webp" alt="" style="width: 52px; height: 52px; border-radius: 12px"><span style="font-weight: 600; font-size: 30px; letter-spacing: -0.03em">Slate</span><span class="tf-badge">Coming soon</span></div>
-<h2 style="margin: 0; font-weight: 600; font-size: clamp(34px, 4vw, 52px); line-height: 1.05; letter-spacing: -0.04em">Plan the shoot. Send the call sheet.</h2>
-<p style="margin: 0; color: #8A8F98; max-width: 470px">The production app in the Celluloid Suite, for Mac, iPhone and iPad. Bring in your screenplay, lay out the shoot on a stripboard, and send each day’s call sheet to cast and crew, then see who has confirmed. Print a shooting schedule, a day out of days and a contact list, with every production kept in sync through iCloud.</p>
-<a class="tf-btn tf-secondary" href="mailto:enderasthra@gmail.com?subject=Tell%20me%20when%20Slate%20launches" style="align-self: flex-start; margin-top: 6px; background: #16171A; color: #F7F8F8; font-weight: 600; font-size: 15px; padding: 0 20px; min-height: 46px; border-radius: 8px; display: inline-flex; align-items: center; gap: 10px">Get notified when it’s out <span aria-hidden="true">→</span></a>
+<section class="x-section" id="slate">
+<div class="x-wrap">
+<div class="x-head tf-rv">
+<span class="x-eyebrow" style="gap: 10px"><img src="/assets/slt-icon-amber.webp" alt="" style="width: 22px; height: 22px; border-radius: 6px">Celluloid: Slate <span class="tf-badge">Coming soon</span></span>
+<h2 class="x-h2 x-grad">Plan the shoot. Send the call sheet.</h2>
+<p class="x-lead" style="max-width: 660px">The production app in the Celluloid Suite, for Mac, iPhone and iPad. Bring in your screenplay, lay out the shoot on a stripboard, and send each day’s call sheet to cast and crew, then see who has confirmed. Print a shooting schedule, a day out of days and a contact list, with every production kept in sync through iCloud.</p>
+<a class="tf-btn x-btn-glass" href="mailto:enderasthra@gmail.com?subject=Tell%20me%20when%20Slate%20launches" style="margin-top: 8px">Get notified when it’s out <span aria-hidden="true">→</span></a>
 </div>
-<figure class="tf-rv tf-celfig" style="margin: 0; background: #101113; border: 1px solid #23252A; border-radius: 16px; padding: 28px 28px 64px; position: relative">
-<div class="tf-zoom" style="border-radius: 16px; overflow: hidden; background: #101113; padding: 8px; box-shadow: 0 30px 60px -28px rgba(0,0,0,.5)">
-<img src="/assets/slt-ipad-stripboard.webp" alt="Slate stripboard on iPad, with scenes laid out across three shoot days" style="display: block; width: 100%; border-radius: 9px">
+<div class="big-shot tf-rv shot-wrap">
+<div class="x-glow" aria-hidden="true"></div>
+<div class="x-window"><div class="bar"><i></i><i></i><i></i><span>Low Tide — Slate</span></div><div class="scr"><img src="/assets/slt-ipad-stripboard.webp" alt="Slate stripboard on iPad, with scenes laid out across three shoot days" style="display: block; width: 100%"></div></div>
+<div class="x-phone"><img src="/assets/slt-iphone-day.webp" alt="A shoot day in Slate on iPhone, with call times and the shooting schedule"></div>
 </div>
-<div class="tf-celphone" style="position: absolute; right: -14px; bottom: -36px; width: 150px; background: #16171A; border-radius: 17% / 7.8%; padding: 6px; box-shadow: 0 30px 50px -20px rgba(0,0,0,.5)">
-<img src="/assets/slt-iphone-day.webp" alt="A shoot day in Slate on iPhone, with call times and the shooting schedule" style="display: block; width: 100%; border-radius: 14% / 6.4%">
+<div class="x-feats tf-rv">
+<div><b>A stripboard</b><span>Lay the whole shoot out, day by day.</span></div>
+<div><b>Call sheets and confirmations</b><span>Send each day’s call sheet and see who has confirmed.</span></div>
+<div><b>Synced through iCloud</b><span>Schedules, day out of days and contacts on every device.</span></div>
 </div>
-</figure>
 </div>
 </section>
 
-<!-- BLACK -->
-<section id="about" class="tf-rule" style="background: #08090A; position: relative; z-index: 4">
-<div style="max-width: 1240px; margin: 0 auto; padding: 120px 32px 40px">
-<span class="tf-rv" style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: #D0D6E0"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"></circle><circle cx="8" cy="8" r="2.5" fill="currentColor"></circle></svg>A TwinFlags nonprofit initiative</span>
-<a href="/manyways/" class="tf-rv tf-card" style="margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 32px; align-items: center; background: #101113; border: 1px solid #23252A; border-radius: 16px; padding: 48px; box-sizing: border-box">
-<div style="display: flex; flex-direction: column; gap: 16px">
+<!-- MANYWAYS -->
+<section class="x-section" id="about">
+<div class="x-wrap">
+<span class="x-eyebrow tf-rv"><i></i>A TwinFlags nonprofit initiative</span>
+<a href="/manyways/" class="x-tile tf-rv mw-panel" style="margin-top: 20px">
+<div style="display: flex; flex-direction: column; gap: 16px; position: relative">
 <span class="tf-badge" style="align-self: flex-start">Nonprofit · Planning a school pilot</span>
-<span style="font-weight: 600; font-size: clamp(34px, 4.2vw, 56px); line-height: 1.02; letter-spacing: -0.045em">Project ManyWays</span>
-<span style="color: #8A8F98; max-width: 460px">Accessible games and classroom tools for children with intellectual and developmental disabilities. Many ways for a child to learn, grow, and develop.</span>
-<span style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; gap: 8px">Read about it <span aria-hidden="true">→</span></span>
+<span class="x-h2 x-grad">Project ManyWays</span>
+<span class="x-lead" style="max-width: 460px">Accessible games and classroom tools for children with intellectual and developmental disabilities. Many ways for a child to learn, grow, and develop.</span>
+<span class="x-go" style="font-size: 15px">Read about it <span aria-hidden="true">→</span></span>
 </div>
-<svg viewBox="40 110 920 800" style="width: 100%; max-width: 360px; height: auto; display: block; margin: 0 auto" aria-hidden="true"><defs><linearGradient id="mwcv1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5B3BE8"></stop><stop offset="1" stop-color="#A98BFF"></stop></linearGradient><linearGradient id="mwcv2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#D9962A"></stop><stop offset="1" stop-color="#F6D27A"></stop></linearGradient><linearGradient id="mwcv3" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#E0566E"></stop><stop offset="1" stop-color="#FFA0B0"></stop></linearGradient><linearGradient id="mwcv4" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1FA484"></stop><stop offset="1" stop-color="#8FE3C9"></stop></linearGradient><radialGradient id="mwco" cx=".32" cy=".28" r=".85"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset=".55" stop-color="#F3EEFF"></stop><stop offset="1" stop-color="#C9BCEF"></stop></radialGradient></defs><path d="M516.0,492.0 C474.6,269.2 694.2,124.0 872.0,236.0 C833.4,407.7 700.3,447.9 516.0,492.0 Z" fill="url(#mwcv1)"></path><path d="M516.0,500.0 C514.3,366.7 681.8,262.1 790.0,318.0 C729.5,405.3 647.3,459.9 516.0,500.0 Z" fill="#FFFFFF" opacity=".18"></path><path d="M516.0,532.0 C449.5,680.5 572.5,801.4 712.0,742.0 C702.5,632.9 632.8,580.2 516.0,532.0 Z" fill="url(#mwcv3)"></path><path d="M516.0,540.0 C487.1,631.2 576.5,718.3 660.0,690.0 C631.9,630.5 594.8,579.6 516.0,540.0 Z" fill="#FFFFFF" opacity=".14"></path><path d="M484.0,498.0 C518.3,284.2 305.2,150.7 138.0,262.0 C178.8,425.1 306.9,460.3 484.0,498.0 Z" fill="url(#mwcv2)"></path><path d="M484.0,506.0 C480.1,379.2 315.3,284.1 214.0,340.0 C275.6,421.4 356.6,471.2 484.0,506.0 Z" fill="#FFFFFF" opacity=".18"></path><path d="M484.0,536.0 C551.2,675.7 435.4,799.4 300.0,750.0 C306.7,644.1 372.7,589.2 484.0,536.0 Z" fill="url(#mwcv4)"></path><path d="M484.0,544.0 C511.6,632.1 423.4,721.8 342.0,698.0 C369.9,638.2 406.6,586.6 484.0,544.0 Z" fill="#FFFFFF" opacity=".14"></path><path d="M496,470 C490,420 470,392 440,384 C424,380 414,392 422,402" fill="none" stroke="url(#mwcv1)" stroke-width="8" stroke-linecap="round"></path><path d="M504,470 C510,420 530,392 560,384 C576,380 586,392 578,402" fill="none" stroke="url(#mwcv1)" stroke-width="8" stroke-linecap="round"></path></svg>
+<div style="position: relative">
+<div class="x-glow" aria-hidden="true" style="top: 10%; width: 90%; height: 80%; opacity: .6"></div>
+<svg viewBox="40 110 920 800" style="position: relative; width: 100%; max-width: 320px; height: auto; display: block; margin: 0 auto" aria-hidden="true"><defs><linearGradient id="mwcv1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5B3BE8"></stop><stop offset="1" stop-color="#A98BFF"></stop></linearGradient><linearGradient id="mwcv2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#D9962A"></stop><stop offset="1" stop-color="#F6D27A"></stop></linearGradient><linearGradient id="mwcv3" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#E0566E"></stop><stop offset="1" stop-color="#FFA0B0"></stop></linearGradient><linearGradient id="mwcv4" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1FA484"></stop><stop offset="1" stop-color="#8FE3C9"></stop></linearGradient><radialGradient id="mwco" cx=".32" cy=".28" r=".85"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset=".55" stop-color="#F3EEFF"></stop><stop offset="1" stop-color="#C9BCEF"></stop></radialGradient></defs><path d="M516.0,492.0 C474.6,269.2 694.2,124.0 872.0,236.0 C833.4,407.7 700.3,447.9 516.0,492.0 Z" fill="url(#mwcv1)"></path><path d="M516.0,500.0 C514.3,366.7 681.8,262.1 790.0,318.0 C729.5,405.3 647.3,459.9 516.0,500.0 Z" fill="#FFFFFF" opacity=".18"></path><path d="M516.0,532.0 C449.5,680.5 572.5,801.4 712.0,742.0 C702.5,632.9 632.8,580.2 516.0,532.0 Z" fill="url(#mwcv3)"></path><path d="M516.0,540.0 C487.1,631.2 576.5,718.3 660.0,690.0 C631.9,630.5 594.8,579.6 516.0,540.0 Z" fill="#FFFFFF" opacity=".14"></path><path d="M484.0,498.0 C518.3,284.2 305.2,150.7 138.0,262.0 C178.8,425.1 306.9,460.3 484.0,498.0 Z" fill="url(#mwcv2)"></path><path d="M484.0,506.0 C480.1,379.2 315.3,284.1 214.0,340.0 C275.6,421.4 356.6,471.2 484.0,506.0 Z" fill="#FFFFFF" opacity=".18"></path><path d="M484.0,536.0 C551.2,675.7 435.4,799.4 300.0,750.0 C306.7,644.1 372.7,589.2 484.0,536.0 Z" fill="url(#mwcv4)"></path><path d="M484.0,544.0 C511.6,632.1 423.4,721.8 342.0,698.0 C369.9,638.2 406.6,586.6 484.0,544.0 Z" fill="#FFFFFF" opacity=".14"></path><path d="M496,470 C490,420 470,392 440,384 C424,380 414,392 422,402" fill="none" stroke="url(#mwcv1)" stroke-width="8" stroke-linecap="round"></path><path d="M504,470 C510,420 530,392 560,384 C576,380 586,392 578,402" fill="none" stroke="url(#mwcv1)" stroke-width="8" stroke-linecap="round"></path></svg>
+</div>
 </a>
 </div>
-<div id="download" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px 40px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 22px">
-<div class="tf-rv" style="display: flex; gap: 14px"><img src="/assets/cel-icon-triv.webp" alt="" style="width: 64px; height: 64px; border-radius: 15px"><img src="/assets/frm-icon-indigo.webp" alt="" style="width: 64px; height: 64px; border-radius: 15px"><img src="/assets/slt-icon-amber.webp" alt="" style="width: 64px; height: 64px; border-radius: 15px"></div>
-<h2 class="tf-rv" style="margin: 0; font-weight: 600; font-size: clamp(36px, 4.6vw, 60px); line-height: 1.02; letter-spacing: -0.045em">Start writing tonight.</h2>
-<div class="tf-rv" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px">
-<a class="tf-btn tf-primary" href="https://apps.apple.com/us/app/celluloid-screenwriting/id6833719575" style="background: #D2AE60; color: #0B0A07; font-weight: 600; font-size: 15px; padding: 0 20px; min-height: 46px; border-radius: 8px; display: inline-flex; align-items: center">Download Screenwriting</a>
-<a class="tf-btn tf-secondary" href="https://apps.apple.com/us/app/celluloid-frame/id6834674231" style="background: #16171A; color: #F7F8F8; font-weight: 600; font-size: 15px; padding: 0 20px; min-height: 46px; border-radius: 8px; display: inline-flex; align-items: center; gap: 8px">Get Frame <span aria-hidden="true">→</span></a>
-<a class="tf-btn tf-secondary" href="#slate" style="background: #16171A; color: #F7F8F8; font-weight: 600; font-size: 15px; padding: 0 20px; min-height: 46px; border-radius: 8px; display: inline-flex; align-items: center; gap: 8px">Slate <span style="font-size: 12px; color: #8A8F98">Coming soon</span></a>
-</div>
-<span style="font-size: 13px; color: #8A8F98">Screenwriting is out now for Mac, iPhone and iPad, and Frame for iPhone and iPad. Slate, the next app in the Celluloid Suite, is coming soon. Free while we grow.</span>
-</div>
-<footer style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 36px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; font-size: 14px; color: #8A8F98; border-top: 1px solid #23252A">
-<span style="display: flex; align-items: center; gap: 12px"><svg height="18" viewBox="60 100 885 790" style="width: auto; display: block" aria-hidden="true"><g fill="{{logoMain}}"><rect x="470" y="110" width="48" height="770" rx="24"></rect><rect x="542" y="380" width="48" height="500" rx="24"></rect><path d="M452,150 L452,545 C410,425 290,340 70,292 C225,250 345,198 452,150 Z"></path><path d="M608,420 L608,690 C640,595 745,520 935,480 C805,463 700,448 608,420 Z"></path></g></svg>© 2026 TwinFlags</span>
-<div style="display: flex; flex-wrap: wrap; gap: 24px"><a class="tf-nl" href="/suite/#request">Request a feature</a><a class="tf-nl" href="mailto:enderasthra@gmail.com">Contact</a><a class="tf-nl" href="https://twinflags.github.io/celluloid-support/privacy.html">Privacy</a></div>
-</footer>
 </section>
+
+<!-- CTA -->
+<section id="download" style="position: relative; margin-top: 160px; padding: 140px 0 120px; border-top: 1px solid #23252A; overflow: hidden">
+<div class="x-beam" aria-hidden="true" style="top: -1px"></div>
+<div class="x-glow" aria-hidden="true" style="top: -300px; width: min(1000px, 130vw); height: 560px"></div>
+<div class="x-wrap" style="position: relative; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 28px">
+<div class="tf-rv" style="display: flex; gap: 14px"><img src="/assets/cel-icon-triv.webp" alt="" style="width: 60px; height: 60px; border-radius: 14px"><img src="/assets/frm-icon-indigo.webp" alt="" style="width: 60px; height: 60px; border-radius: 14px"><img src="/assets/slt-icon-amber.webp" alt="" style="width: 60px; height: 60px; border-radius: 14px"></div>
+<h2 class="x-h1 x-grad tf-rv" style="font-size: clamp(44px, 7vw, 96px)">Start writing tonight.</h2>
+<div class="tf-rv" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px">
+<a class="tf-btn tf-primary" href="https://apps.apple.com/us/app/celluloid-screenwriting/id6833719575">Download Screenwriting <span aria-hidden="true">→</span></a>
+<a class="tf-btn x-btn-glass" href="https://apps.apple.com/us/app/celluloid-frame/id6834674231">Get Frame <span aria-hidden="true">→</span></a>
+<a class="tf-btn x-btn-glass" href="#slate">Slate <span style="font-size: 12px; color: #8A8F98">Coming soon</span></a>
+</div>
+<span style="font-size: 13px; color: #62666D; max-width: 560px">Screenwriting is out now for Mac, iPhone and iPad, and Frame for iPhone and iPad. Slate, the next app in the Celluloid Suite, is coming soon. Free while we grow.</span>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #23252A">
+<div class="x-wrap foot">
+<span style="display: flex; align-items: center; gap: 10px"><svg height="16" viewBox="60 100 885 790" style="width: auto; display: block" aria-hidden="true"><g fill="{{logoMain}}"><rect x="470" y="110" width="48" height="770" rx="24"></rect><rect x="542" y="380" width="48" height="500" rx="24"></rect><path d="M452,150 L452,545 C410,425 290,340 70,292 C225,250 345,198 452,150 Z"></path><path d="M608,420 L608,690 C640,595 745,520 935,480 C805,463 700,448 608,420 Z"></path></g></svg>© 2026 TwinFlags</span>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px"><a class="tf-nl" href="/suite/">Celluloid Suite</a><a class="tf-nl" href="/manyways/">Project ManyWays</a><a class="tf-nl" href="/suite/#request">Request a feature</a><a class="tf-nl" href="mailto:enderasthra@gmail.com">Contact</a><a class="tf-nl" href="https://twinflags.github.io/celluloid-support/privacy.html">Privacy</a></div>
+</div>
+</footer>
 </div>
 </template>
 <script>
 window.Component = class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { cel: 0, frm: 0, celView: 0, frmView: 0, word: 0, mx: 0, my: 0, celAuto: true, frmAuto: true };
+    this.state = { celView: 0, frmView: 0, word: 0, pal: 0, celAuto: true, frmAuto: true };
   }
   componentDidMount() {
-    this.t1 = setInterval(() => this.setState({ word: (this.state.word + 1) % 4 }), 2400);
+    this.t1 = setInterval(() => this.setState({ word: (this.state.word + 1) % 4, pal: (this.state.pal + 1) % 3 }), 2400);
     this.t2 = setInterval(() => { if (this.state.celAuto) this.setState({ celView: (this.state.celView + 1) % 2 }); }, 4200);
     this.t3 = setInterval(() => { if (this.state.frmAuto) this.setState({ frmView: (this.state.frmView + 1) % 3 }); }, 3400);
   }
-  componentWillUnmount() {
-    clearInterval(this.t1); clearInterval(this.t2); clearInterval(this.t3);
-  }
+  componentWillUnmount() { clearInterval(this.t1); clearInterval(this.t2); clearInterval(this.t3); }
   renderVals() {
-    const CEL = [['Triv Green', '#0A5E4A', '#E3F4EE', '/assets/cel-icon-triv.webp'], ['Raja Gold', '#875714', '#FBF0DC', '/assets/cel-icon-raja.webp'], ['Nagi Red', '#A8263B', '#FCE8EA', '/assets/cel-icon-nagi.webp']];
-    const FRM = [['Indigo', '#4721C2', '#EEE9FF', '/assets/frm-icon-indigo.webp'], ['Cobalt', '#0554BD', '#E5EFFC', '/assets/frm-icon-cobalt.webp'], ['Graphite', '#4D5461', '#EDEFF2', '/assets/frm-icon-graphite.webp'], ['Terracotta', '#AB3D36', '#FBEBE8', '/assets/frm-icon-terracotta.webp']];
     const s = this.state;
-    const c = CEL[s.cel], f = FRM[s.frm];
-    const layer = (on) => 'position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: opacity .5s ease, transform .6s cubic-bezier(.2,.7,.2,1); ' + (on ? 'opacity: 1; transform: none;' : 'opacity: 0; transform: scale(1.03);');
-    const pill = (on, col) => 'min-height: 36px; padding: 0 14px; border-radius: 999px; font: inherit; cursor: pointer; transition: all .2s; ' + (on ? 'background: #1B1C1F; color: #F7F8F8; border: 1px solid #2E3036;' : 'background: transparent; color: #8A8F98; border: 1px solid transparent;');
-    const WORDS = [['storytellers.', '#8A8F98'], ['screenwriters.', '#8A8F98'], ['directors.', '#8A8F98'], ['filmmakers.', '#8A8F98']];
-    const px = (dx, dy, extra) => 'position: absolute; ' + extra + ' transform: translate(' + (s.mx * dx).toFixed(1) + 'px, ' + (s.my * dy).toFixed(1) + 'px); transition: transform .6s cubic-bezier(.2,.7,.2,1);';
-    const tick = (arr) => arr.map((t) => t + '\u00A0\u00A0\u00A0·\u00A0\u00A0\u00A0').join('');
+    const layer = (on) => on ? 'opacity: 1;' : 'opacity: 0;';
+    const WORDS = ['storytellers.', 'screenwriters.', 'directors.', 'filmmakers.'];
+    const tick = (arr) => arr.map((t) => t + '   ·   ').join('');
     return {
-      heroWords: WORDS.map((w, i) => ({ text: w[0], hidden: i !== s.word, style: 'grid-area: 1 / 1; color: ' + w[1] + '; transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); ' + (i === s.word ? 'opacity: 1; filter: none; transform: none;' : 'opacity: 0; transform: translateY(14px);') })),
-      onHeroMove: (e) => { const r = e.currentTarget.getBoundingClientRect(); this.setState({ mx: ((e.clientX - r.left) / r.width - 0.5) * 2, my: ((e.clientY - r.top) / r.height - 0.5) * 2 }); },
-      onHeroLeave: () => this.setState({ mx: 0, my: 0 }),
-      pxLeft: px(-26, -18, 'left: 4%; top: 80px; z-index: 2;'),
-      pxMid: px(12, 10, 'left: 50%; top: 0; margin-left: -125px; z-index: 1;'),
-      pxRight: px(-34, -22, 'right: 4%; top: 40px; z-index: 2;'),
+      heroWords: WORDS.map((w, i) => ({ text: w, hidden: i !== s.word, style: i === s.word ? 'opacity: 1; transform: none;' : 'opacity: 0; transform: translateY(14px);' })),
       tickerA: tick(['FADE IN:', 'EXT. HARBOUR - DAWN', 'CLOSE ON', 'CUT TO:', 'INT. LIGHTHOUSE - NIGHT', 'CONTINUOUS', 'MATCH CUT TO:', 'V.O.', 'SMASH CUT TO:', 'FADE OUT.']),
       tickerB: tick(['SC. 1', 'SHOT 1A', 'WIDE', '35MM', 'STORYBOARD', 'SHOT LIST', 'CAMERA PACKAGE', 'SC. 2', 'SHOT 2C', 'INSERT', 'OVER THE SHOULDER']),
-      celAutoNote: 'align-self: center; margin-left: auto; font-size: 12px; color: #8A8F98; transition: opacity .3s; ' + (s.celAuto ? 'opacity: 1;' : 'opacity: 0;'),
+      celAutoNote: 'font-size: 12px; color: #62666D; transition: opacity .3s; ' + (s.celAuto ? 'opacity: 1;' : 'opacity: 0;'),
       logoMain: (this.props.logo ?? 'Gold') === 'Green' ? '#1FE783' : '#D2AE60',
-      logoFold: (this.props.logo ?? 'Gold') === 'Green' ? '#10764A' : '#88672F',
-      celLight: c[1], celTint: c[2], celIcon: c[3],
-      frmLight: f[1], frmTint: f[2], frmIcon: f[3],
+      palRows: [['Write the screenplay', 'Screenwriting', '#celluloid', '/assets/cel-icon-triv.webp', '1'], ['Storyboard every shot', 'Frame', '#frame', '/assets/frm-icon-indigo.webp', '2'], ['Send the call sheet', 'Slate · Coming soon', '#slate', '/assets/slt-icon-amber.webp', '3']].map((r, i) => ({ label: r[0], sub: r[1], href: r[2], icon: r[3], key: r[4], cls: 'row' + (i === s.pal ? ' on' : '') })),
+      celIcon: '/assets/cel-icon-triv.webp', frmIcon: '/assets/frm-icon-indigo.webp',
       macA: layer(s.celView === 0), macB: layer(s.celView === 1),
       phoneA: layer(s.celView === 0), phoneB: layer(s.celView === 1),
       frmA: layer(s.frmView === 0), frmB: layer(s.frmView === 1), frmC: layer(s.frmView === 2),
-      celViews: ['Screenplay', 'Characters'].map((l, i) => ({ label: l, on: s.celView === i, pick: () => this.setState({ celView: i, celAuto: false }), style: pill(s.celView === i, c[1]) })),
-      frmViews: ['Storyboards', 'Shot details', 'Camera package'].map((l, i) => ({ label: l, on: s.frmView === i, pick: () => this.setState({ frmView: i, frmAuto: false }), style: pill(s.frmView === i, f[1]) })),
-      celThemes: CEL.map((t, i) => ({ name: t[0], on: i === s.cel, pick: () => this.setState({ cel: i }),
-        dot: 'display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: ' + t[1] + ';',
-        style: 'min-height: 38px; padding: 0 14px 0 10px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; color: #F7F8F8; transition: all .2s; ' + (i === s.cel ? 'background: ' + t[2] + '; border: 1px solid ' + t[1] + ';' : 'background: #101113; border: 1px solid transparent;') })),
-      frmThemes: FRM.map((t, i) => ({ name: t[0], on: i === s.frm, icon: t[3], pick: () => this.setState({ frm: i }),
-        chip: 'width: 48px; height: 48px; padding: 3px; border-radius: 13px; cursor: pointer; background: #08090A; transition: all .2s; ' + (i === s.frm ? 'border: 2px solid ' + t[1] + '; transform: translateY(-2px);' : 'border: 2px solid transparent; opacity: .75;') }))
+      celViews: ['Screenplay', 'Characters'].map((l, i) => ({ label: l, on: s.celView === i, pick: () => this.setState({ celView: i, celAuto: false }) })),
+      frmViews: ['Storyboards', 'Shot details', 'Camera package'].map((l, i) => ({ label: l, on: s.frmView === i, pick: () => this.setState({ frmView: i, frmAuto: false }) }))
     };
   }
 }
