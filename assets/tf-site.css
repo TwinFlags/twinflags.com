@@ -151,3 +151,26 @@ img,video{display:block;max-width:100%}
 .x-nav nav.open .x-links{display:flex !important;flex-direction:column;order:3;width:100%;gap:0;padding:6px 0 16px;border-top:1px solid #242728}
 .x-nav nav.open .x-links a{min-height:50px;font-size:17px;border-bottom:1px solid #161717}
 }
+
+/* Neumorphic frames (subtle): soft extruded shells with an inset screen well */
+.x-window,.x-frame{border-radius:22px !important;padding:10px !important;background:linear-gradient(145deg,#141516,#0B0C0D) !important;border:1px solid rgba(255,255,255,.05) !important;box-shadow:-10px -10px 30px rgba(255,255,255,.025),18px 24px 60px rgba(0,0,0,.85),inset 1px 1px 0 rgba(255,255,255,.07),inset -1px -1px 0 rgba(0,0,0,.6) !important;overflow:visible !important}
+.x-frame::before{display:none}
+.x-window .bar{height:30px;border:0;background:none;padding:0 6px 8px;font-size:11px;color:#6A6B6C}
+.x-window .bar i{width:10px;height:10px;background:#1C1D1E;box-shadow:inset 1px 1px 2px rgba(0,0,0,.7),inset -1px -1px 1px rgba(255,255,255,.06)}
+.x-window .scr,.x-frame>.x-screen{border-radius:13px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.04),0 2px 10px rgba(0,0,0,.6)}
+.x-phone{border-radius:44px / 44px !important;padding:9px !important;background:linear-gradient(145deg,#17181A,#0B0C0D) !important;border:1px solid rgba(255,255,255,.06) !important;box-shadow:-6px -6px 18px rgba(255,255,255,.03),12px 18px 40px rgba(0,0,0,.85),inset 1px 1px 0 rgba(255,255,255,.08),inset -1px -1px 0 rgba(0,0,0,.6) !important}
+.x-phone>div,.x-phone>img,.x-phone>video{border-radius:36px !important;box-shadow:0 0 0 1px rgba(0,0,0,.9)}
+.hero-phone.x-phone,.big-shot>.x-phone{border-radius:32px !important;padding:7px !important}
+.hero-phone.x-phone>*,.big-shot>.x-phone>*{border-radius:26px !important}
+.frm-side.x-phone,.frm-main.x-phone{border-radius:40px !important}
+.x-palette{box-shadow:-10px -10px 30px rgba(255,255,255,.02),0 60px 140px -30px rgba(0,0,0,1),inset 1px 1px 0 rgba(255,255,255,.07),inset -1px -1px 0 rgba(0,0,0,.6) !important}
+.x-tile{background:linear-gradient(145deg,#111213,#0B0C0D);box-shadow:-6px -6px 20px rgba(255,255,255,.015),10px 14px 36px rgba(0,0,0,.6)}
+.x-tile .bleed{border-radius:16px 0 0 0;padding:8px 0 0 8px;background:linear-gradient(145deg,#17181A,#0E0F10);border-color:rgba(255,255,255,.06)}
+.x-tile .bleed img{border-radius:10px 0 0 0}
+/* Suite page screenshot shells */
+.shot{border-radius:22px !important;padding:10px !important;background:linear-gradient(145deg,#141516,#0B0C0D) !important;border:1px solid rgba(255,255,255,.05) !important;box-shadow:-10px -10px 30px rgba(255,255,255,.025),18px 24px 60px rgba(0,0,0,.85),inset 1px 1px 0 rgba(255,255,255,.07),inset -1px -1px 0 rgba(0,0,0,.6) !important}
+.shot img,.shot video{border-radius:13px !important;box-shadow:0 0 0 1px rgba(0,0,0,.9)}
+.step .peek div{background:linear-gradient(145deg,#17181A,#0E0F10) !important;border:1px solid rgba(255,255,255,.06);border-bottom:0;padding:8px 8px 0 !important;border-radius:16px 16px 0 0 !important}
+.strip figure{background:linear-gradient(145deg,#141516,#0B0C0D) !important;border:1px solid rgba(255,255,255,.05) !important;box-shadow:-6px -6px 18px rgba(255,255,255,.02),10px 14px 30px rgba(0,0,0,.7),inset 1px 1px 0 rgba(255,255,255,.06) !important;border-radius:18px !important}
+.shot .views{border-radius:13px;overflow:hidden}
+@media (max-width:560px){.x-palette .q span:last-child,.x-palette a.row small{display:none}}
