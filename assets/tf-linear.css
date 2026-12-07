@@ -1,0 +1,44 @@
+/* TwinFlags design system (see /DESIGN.md). Adapted from Linear: one dark canvas, gray surfaces, hairlines, one gold accent. */
+:root{
+  --tf-primary:#D2AE60;--tf-on-primary:#0B0A07;--tf-primary-hover:#E2C27C;
+  --tf-canvas:#08090A;--tf-s1:#101113;--tf-s2:#16171A;--tf-s3:#1B1C1F;
+  --tf-hl:#23252A;--tf-hl2:#2E3036;
+  --tf-ink:#F7F8F8;--tf-muted:#D0D6E0;--tf-sub:#8A8F98;--tf-ter:#62666D;
+}
+html,body{background:var(--tf-canvas) !important;color:var(--tf-ink)}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display',system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+::selection{background:rgba(210,174,96,.3)}
+:focus-visible{outline:2px solid rgba(210,174,96,.7) !important;outline-offset:2px}
+h1,h2,h3{font-weight:600 !important}
+
+/* Buttons: compact, 8px, no lift, no glow */
+.tf-btn,.btn,.mw-btn{border-radius:8px !important;font-weight:500 !important;font-size:14px !important;min-height:42px !important;padding:0 16px !important;transition:background-color .15s,border-color .15s,color .15s !important;box-shadow:none !important}
+.tf-btn:hover,.btn:hover,.mw-btn:hover{transform:none !important;filter:none !important}
+.tf-btn.tf-secondary:hover,.btn.tf-secondary:hover,.mw-btn.tf-secondary:hover{background-color:var(--tf-s3) !important;border-color:#3A3C43 !important}
+.tf-primary{background:var(--tf-primary) !important;color:var(--tf-on-primary) !important;border:1px solid var(--tf-primary) !important}
+.tf-primary:hover{background:var(--tf-primary-hover) !important;border-color:var(--tf-primary-hover) !important}
+.tf-secondary{background:var(--tf-s2) !important;color:var(--tf-ink) !important;border:1px solid var(--tf-hl2) !important}
+
+/* Cards: hairline, no lift */
+.tf-card,.mw-card{transition:border-color .2s,background-color .2s !important}
+.tf-card:hover,.mw-card:hover{transform:none !important;box-shadow:none !important;border-color:var(--tf-hl2) !important}
+.tf-panel{background:var(--tf-s1) !important;border:1px solid var(--tf-hl) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
+
+/* Nav */
+.tf-nl,.nl,.mw-nl{color:var(--tf-sub) !important;transition:color .15s}
+.tf-nl:hover,.nl:hover,.nl[aria-current],.mw-nl:hover,.mw-nl[aria-current]{color:var(--tf-ink) !important}
+.tf-burger{background:var(--tf-s2) !important;border-color:var(--tf-hl2) !important;border-radius:8px !important}
+nav[aria-label=Main].open{background:var(--tf-canvas) !important}
+
+/* Badges */
+.tf-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--tf-muted);background:var(--tf-s2);border:1px solid var(--tf-hl);padding:2px 9px;border-radius:999px;letter-spacing:0;line-height:1.6}
+.tf-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--tf-ter)}
+.tf-badge.live::before{background:#27A644}
+
+/* Softer entrance: no blur */
+@keyframes tfIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* Section rule replaces the old rounded white panels */
+.tf-rule{border-top:1px solid var(--tf-hl)}
+@keyframes mwIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
