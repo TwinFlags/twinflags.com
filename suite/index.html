@@ -77,6 +77,37 @@
 .field{width:100%;font:inherit;font-size:15px;color:#F4F4F6;background:#101111;border:1px solid #242728;border-radius:8px;padding:12px 14px}
 .field:focus{outline:2px solid rgba(255,255,255,.5);outline-offset:1px}
 textarea.field{min-height:140px;resize:vertical}
+
+.journey{list-style:none;margin:64px 0 0;padding:0;display:flex;flex-direction:column;gap:96px}
+.j-step{display:grid;grid-template-columns:56px minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
+.j-step.j-wide{grid-template-columns:56px minmax(0,1fr)}
+.j-num{align-self:center;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;color:#D2AE60;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#17181A,#0B0C0D);border:1px solid rgba(255,255,255,.07);box-shadow:-4px -4px 10px rgba(255,255,255,.02),6px 8px 18px rgba(0,0,0,.6)}
+.j-body{display:flex;flex-direction:column;gap:14px}
+.j-body p{margin:0;color:#9C9C9D;font-size:16px;line-height:1.6;max-width:520px}
+.j-app{display:flex;align-items:center;gap:8px;font-size:13px;color:#CDCDCD}
+.j-app img{width:20px;height:20px;border-radius:5px}
+.j-hand{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:#D2AE60;margin-top:6px}
+.j-hand span{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(210,174,96,.35);background:rgba(210,174,96,.06)}
+.j-media .x-window{width:100%}
+#journey .strip{margin-top:36px}
+@media (max-width:900px){.j-step,.j-step.j-wide{grid-template-columns:minmax(0,1fr);gap:20px}.j-num{align-self:start;width:36px;height:36px;font-size:12px}.journey{gap:72px}}
+.cmp{margin-top:48px;overflow-x:auto;border-radius:16px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(145deg,#111213,#0B0C0D);box-shadow:-6px -6px 20px rgba(255,255,255,.015),10px 14px 36px rgba(0,0,0,.6)}
+.cmp table{width:100%;min-width:720px;border-collapse:collapse;font-size:14px;line-height:1.5}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:18px 22px;border-bottom:1px solid #1C1E1F}
+.cmp tr:last-child>*{border-bottom:0}
+.cmp thead th{font-size:15px;font-weight:500;color:#F4F4F6;white-space:nowrap}
+.cmp thead img{width:22px;height:22px;border-radius:6px;vertical-align:-5px;margin-right:10px}
+.cmp tbody th{font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:400;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#6A6B6C;width:140px}
+.cmp td{color:#CDCDCD}
+.faq-wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:start}
+@media (max-width:900px){.faq-wrap{grid-template-columns:minmax(0,1fr)}}
+.faq{border-top:1px solid #242728}
+.faq details{border-bottom:1px solid #242728}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-size:17px;font-weight:500;color:#F4F4F6}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary span{color:#6A6B6C;font-size:20px;line-height:1;transition:transform .2s}
+.faq details[open] summary span{transform:rotate(45deg)}
+.faq details p{margin:0 0 22px;color:#9C9C9D;line-height:1.6;max-width:600px}
 </style>
 <script src="/assets/tf.js?v=20261209c"></script>
 </head>
@@ -92,95 +123,31 @@ textarea.field{min-height:140px;resize:vertical}
 
 <main>
 <!-- HERO -->
-<section style="position:relative;padding:96px 0 0">
+<section style="position:relative;padding:96px 0 24px">
 <div class="x-stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="x-wrap" style="position:relative;z-index:1;text-align:center;display:flex;flex-direction:column;align-items:center">
 <div class="tf-in" style="display:flex;gap:14px"><img src="/assets/cel-icon-triv.webp" alt="" style="width:64px;height:64px;border-radius:15px;transform:rotate(-6deg) translateY(6px)"><img src="/assets/frm-icon-indigo.webp" alt="" style="width:64px;height:64px;border-radius:15px"><img src="/assets/slt-icon-amber.webp" alt="" style="width:64px;height:64px;border-radius:15px;transform:rotate(6deg) translateY(6px)"></div>
 <span class="x-eyebrow tf-in" style="margin-top:28px;animation-delay:.05s"><i></i>The Celluloid Suite</span>
 <h1 class="x-h1 x-grad tf-in" style="margin-top:18px;max-width:1000px;text-wrap:balance;animation-delay:.1s">From first page to first shot.</h1>
-<p class="x-lead tf-in" style="margin-top:26px;max-width:640px;animation-delay:.16s">Three apps for filmmakers on Mac, iPhone and iPad. Write the screenplay in <b>Screenwriting</b>, plan every shot in <b>Frame</b>, then schedule the shoot and send the call sheets in <b>Slate</b>.</p>
+<p class="x-lead tf-in" style="margin-top:26px;max-width:620px;animation-delay:.16s">Follow one short film, <i>Low Tide</i>, from the first line of the script to the morning of the shoot. Six steps, three apps.</p>
 <div class="tf-in" style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:34px;animation-delay:.22s">
 <a class="tf-btn tf-primary x-appbtn" href="https://apps.apple.com/us/app/celluloid-screenwriting/id6833719575"><img class="x-appic" src="/assets/cel-icon-triv.webp" alt="">Get Celluloid: Screenwriting <span aria-hidden="true">→</span></a>
 <a class="tf-btn x-btn-glass x-appbtn" href="https://apps.apple.com/us/app/celluloid-frame/id6834674231"><img class="x-appic" src="/assets/frm-icon-indigo.webp" alt="">Get Celluloid: Frame <span aria-hidden="true">→</span></a>
 </div>
-<a class="tf-nl tf-in" href="#together" style="margin-top:20px;font-size:14px;display:inline-flex;gap:6px;align-items:center;min-height:40px;animation-delay:.26s">See how they work together <span aria-hidden="true">↓</span></a>
-</div>
-<div class="x-wrap" style="position:relative;z-index:1">
-<div class="hero-fan tf-in" style="animation-delay:.32s">
-<div class="x-window w1"><div class="bar"><i></i><i></i><i></i><span>Screenwriting</span></div><div class="scr"><img src="/assets/cel-ipad-editor.webp" alt="" style="display:block;width:100%"></div></div>
-<div class="x-window w3"><div class="bar"><i></i><i></i><i></i><span>Slate</span></div><div class="scr"><img src="/assets/slt-ipad-stripboard.webp" alt="" style="display:block;width:100%"></div></div>
-<div class="x-window w2"><div class="bar"><i></i><i></i><i></i><span>Low Tide — Frame</span></div><div class="scr"><img src="/assets/frm-ipad-shotlist.webp" alt="The Low Tide shot list in Frame on iPad" style="display:block;width:100%"></div></div>
-</div>
+<a class="tf-nl tf-in" href="#journey" style="margin-top:20px;font-size:14px;display:inline-flex;gap:6px;align-items:center;min-height:40px;animation-delay:.26s">Follow <i>Low Tide</i> <span aria-hidden="true">↓</span></a>
 </div>
 </section>
 
-<!-- TOGETHER -->
-<section class="x-section" id="together">
+<section class="x-section" id="journey">
 <div class="x-wrap">
-<div class="x-head rv tf-rv">
-<span class="x-eyebrow"><i></i>How they work together</span>
-<h2 class="x-h2 x-grad">One script. Three apps.</h2>
-<p class="x-lead" style="max-width:600px">Each one picks up where the last one stops. Here’s how our sample short, <i>Low Tide</i>, goes from page to set.</p>
+<div class="x-head tf-rv"><span class="x-eyebrow"><i></i>One film, start to finish</span><h2 class="x-h2 x-grad">How <i>Low Tide</i> got from page to set.</h2><p class="x-lead">Each app picks up where the last one stops. Here’s our sample short, step by step.</p></div>
+<ol class="journey">
+<li class="j-step tf-rv"><div class="j-num">01</div><div class="j-body"><div class="j-app"><img src="/assets/cel-icon-triv.webp" alt="">Screenwriting</div><h3 class="x-h3">Write the script.</h3><p>Scene headings, action, character cues and dialogue fall into place as you type. Notes, characters and research live in the Project Book, one tap from the page.</p><div class="j-hand"><span aria-hidden="true">↓</span>The screenplay opens in Frame</div></div><div class="j-media"><div class="x-window"><div class="bar"><i></i><i></i><i></i><span>Low Tide — Screenwriting</span></div><div class="scr"><img src="/assets/cel-ipad-notes.webp" alt="Notes and ideas for Low Tide in Screenwriting on iPad" loading="lazy" style="display:block;width:100%"></div></div></div></li>
+<li class="j-step tf-rv"><div class="j-num">02</div><div class="j-body"><div class="j-app"><img src="/assets/frm-icon-indigo.webp" alt="">Frame</div><h3 class="x-h3">Break it into scenes.</h3><p>Frame turns the script into scenes. Each scene’s text sits beside its cast, props, location and wardrobe.</p></div><div class="j-media"><div class="x-window"><div class="bar"><i></i><i></i><i></i><span>Low Tide — Frame</span></div><div class="scr"><img src="/assets/frm-ipad-breakdown.webp" alt="A scene breakdown for Low Tide in Frame on iPad" loading="lazy" style="display:block;width:100%"></div></div></div></li>
+<li class="j-step j-wide tf-rv"><div class="j-num">03</div><div class="j-body"><div class="j-app"><img src="/assets/frm-icon-indigo.webp" alt="">Frame</div><h3 class="x-h3">Storyboard every shot.</h3><p>Sketch the frame with Apple Pencil, import a reference, or grab one with the camera. These are thirteen of the <i>Low Tide</i> boards.</p></div></li>
+</ol>
 </div>
-<div class="x-flow">
-<div class="x-tile x-step rv"><div class="top"><span class="x-mono">01 · Write</span><img src="/assets/cel-icon-triv.webp" alt="" class="x-ic"></div><h3>Screenwriting</h3><p>Write the screenplay. Characters, notes and research live beside it in a Project Book.</p><span class="out">Project Book, Final Draft or Fountain</span><div class="peek"><div><img src="/assets/cel-ipad-editor.webp" alt="The Low Tide screenplay in Screenwriting" loading="lazy"></div></div></div>
-<div class="x-hand" aria-hidden="true"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><small>Opens the script</small></div>
-<div class="x-tile x-step rv"><div class="top"><span class="x-mono">02 · See it</span><img src="/assets/frm-icon-indigo.webp" alt="" class="x-ic"></div><h3>Frame</h3><p>Frame breaks the script into scenes. Storyboard each one, then build the shot list.</p><span class="out">Shot book PDF for the crew</span><div class="peek"><div><img src="/assets/frm-ipad-shotlist.webp" alt="The Low Tide shot list in Frame" loading="lazy"></div></div></div>
-<div class="x-hand" aria-hidden="true"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><small>Opens the shots</small></div>
-<div class="x-tile x-step rv"><div class="top"><span class="x-mono">03 · Shoot it</span><img src="/assets/slt-icon-amber.webp" alt="" class="x-ic"></div><h3>Slate</h3><p>Scenes land on a stripboard. Plan the days, send call sheets, see who has confirmed.</p><span class="out">Call sheets, schedules and reports</span><div class="peek"><div><img src="/assets/slt-ipad-stripboard.webp" alt="The Low Tide stripboard in Slate" loading="lazy"></div></div></div>
-</div>
-<p style="margin:32px auto 0;text-align:center;font-size:14px;color:#6A6B6C;max-width:680px">Nothing is locked in: each app also works on its own, with any Final Draft or Fountain script.</p>
-</div>
-</section>
-
-<!-- SCREENWRITING -->
-<section class="x-section" id="screenwriting">
-<div class="x-wrap x-app">
-<div class="txt tf-rv">
-<span class="x-eyebrow" style="gap:10px"><img src="/assets/cel-icon-triv.webp" alt="" style="width:22px;height:22px;border-radius:6px">Celluloid: Screenwriting <span class="tf-badge live">Out now</span></span>
-<h2 class="x-h2 x-grad" style="font-size:clamp(34px,4.2vw,56px)">Write the scene. Not the formatting.</h2>
-<p class="x-lead">Scene headings, action, character cues and dialogue fall into place as you type. Everything else about the film sits one tap from the page.</p>
-<ul class="x-list"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><b>A Project Book for every film.</b> Drafts, characters, notes and research together, behind a cover of its own.</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><b>Characters that find themselves.</b> Names from your script appear on their own, with guided profiles for what each one wants, fears and hides.</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><b>Every draft kept.</b> Version history, Project Book backups, and sync through your own iCloud.</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><b>Industry files in and out.</b> Import Final Draft and Fountain. Export PDF, Final Draft or Fountain.</span></li></ul>
-<a class="tf-btn x-btn-glass" href="https://apps.apple.com/us/app/celluloid-screenwriting/id6833719575" style="align-self:flex-start;margin-top:6px">Get Screenwriting <span aria-hidden="true">→</span></a>
-</div>
-<div class="media tf-rv">
-<div class="x-tabs tabs" role="group" aria-label="Screenwriting screens" data-views="cel"><button type="button" aria-pressed="true">Editor</button><button type="button" aria-pressed="false">Characters</button><button type="button" aria-pressed="false">Notes &amp; Ideas</button></div>
-<div class="x-window"><div class="bar"><i></i><i></i><i></i><span>Low Tide — Screenwriting</span></div><div class="scr"><div class="views" id="cel">
-<img class="on" src="/assets/cel-ipad-editor.webp" alt="The Low Tide screenplay in the Screenwriting editor on iPad">
-<img src="/assets/cel-ipad-character.webp" alt="June's guided character profile in Screenwriting on iPad" loading="lazy">
-<img src="/assets/cel-ipad-notes.webp" alt="Notes and ideas for Low Tide in Screenwriting on iPad" loading="lazy">
-</div></div></div>
-<div class="x-phone"><img src="/assets/cel-iphone-dialogue.webp" alt="Dialogue in the Screenwriting editor on iPhone" loading="lazy"></div>
-</div>
-</div>
-</section>
-
-<!-- FRAME -->
-<section class="x-section" id="frame">
-<div class="x-wrap x-app flip">
-<div class="txt tf-rv">
-<span class="x-eyebrow" style="gap:10px"><img src="/assets/frm-icon-indigo.webp" alt="" style="width:22px;height:22px;border-radius:6px">Celluloid: Frame <span class="tf-badge live">Out now</span></span>
-<h2 class="x-h2 x-grad" style="font-size:clamp(34px,4.2vw,56px)">See every shot before you’re on set.</h2>
-<p class="x-lead">Frame turns the script into scenes, then into shots. Sketch the frame with Apple Pencil, import a reference, or grab one with the camera.</p>
-<ul class="x-list"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><b>Scene breakdowns.</b> The scene’s text beside its cast, props, location and wardrobe.</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><b>A shot list your crew can read.</b> Size, angle, movement, lens and duration for every shot, scene by scene.</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><b>Your camera package.</b> Body, lenses, frame rate and format, set once and changed per shot when you need to.</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><b>Share it.</b> Floor plans, a shot book PDF for the crew, and projects shared through iCloud.</span></li></ul>
-<a class="tf-btn x-btn-glass" href="https://apps.apple.com/us/app/celluloid-frame/id6834674231" style="align-self:flex-start;margin-top:6px">Get Frame <span aria-hidden="true">→</span></a>
-</div>
-<div class="media tf-rv">
-<div class="x-tabs tabs" role="group" aria-label="Frame screens" data-views="frm"><button type="button" aria-pressed="true">Walkthrough</button><button type="button" aria-pressed="false">Breakdown</button><button type="button" aria-pressed="false">Shot list</button><button type="button" aria-pressed="false">Shot details</button></div>
-<div class="x-window"><div class="bar"><i></i><i></i><i></i><span>Low Tide — Frame</span></div><div class="scr"><div class="views" id="frm" style="aspect-ratio:4/3">
-<video class="on" src="/assets/frm-ipad-walkthrough.mp4" poster="/assets/frm-ipad-walkthrough-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Walkthrough of a Low Tide project in Frame on iPad"></video>
-<img src="/assets/frm-ipad-breakdown.webp" alt="Scene breakdown in Frame on iPad, with cast, props, location and wardrobe" loading="lazy">
-<img src="/assets/frm-ipad-shotlist.webp" alt="The shot list for scene 1 of Low Tide in Frame on iPad" loading="lazy">
-<img src="/assets/frm-ipad-shot.webp" alt="Shot details in Frame on iPad, with the storyboard frame and camera settings" loading="lazy">
-</div></div></div>
-</div>
-</div>
-<div class="tf-rv" style="margin-top:112px">
-<div class="x-wrap x-split" style="margin-bottom:24px">
-<div style="display:flex;flex-direction:column;gap:8px"><span class="x-mono">Storyboard</span><h3 class="x-h3">The storyboard for <i>Low Tide</i></h3><p style="margin:0;color:#9C9C9D">Thirteen frames from our sample short, shot by shot.</p></div>
-<span style="font-size:13px;color:#6A6B6C">Scroll <span aria-hidden="true">→</span></span>
-</div>
-<div class="strip" tabindex="0" aria-label="Low Tide storyboard frames">
+<div class="strip tf-rv" tabindex="0" aria-label="Low Tide storyboard frames">
 <figure><img src="/assets/sb-1A-pier.webp" alt="Storyboard: a pier running out into fog" loading="lazy"><figcaption><b>1A</b>Pier in fog</figcaption></figure>
 <figure><img src="/assets/sb-1B-recorder.webp" alt="Storyboard: hands on a field recorder" loading="lazy"><figcaption><b>1B</b>The needle jumps</figcaption></figure>
 <figure><img src="/assets/sb-1C-june-listens.webp" alt="Storyboard: June listens through headphones" loading="lazy"><figcaption><b>1C</b>June listens</figcaption></figure>
@@ -195,47 +162,46 @@ textarea.field{min-height:140px;resize:vertical}
 <figure><img src="/assets/sb-8A-bell.webp" alt="Storyboard: the bell" loading="lazy"><figcaption><b>8A</b>The bell</figcaption></figure>
 <figure><img src="/assets/sb-9A-mae.webp" alt="Storyboard: Mae on the pier at dawn" loading="lazy"><figcaption><b>9A</b>Mae on the pier</figcaption></figure>
 </div>
-</div>
-</section>
-
-<!-- SLATE -->
-<section class="x-section" id="slate">
-<div class="x-wrap x-app">
-<div class="txt tf-rv">
-<span class="x-eyebrow" style="gap:10px"><img src="/assets/slt-icon-amber.webp" alt="" style="width:22px;height:22px;border-radius:6px">Celluloid: Slate <span class="tf-badge">Coming soon</span></span>
-<h2 class="x-h2 x-grad" style="font-size:clamp(34px,4.2vw,56px)">Plan the shoot. Send the call sheet.</h2>
-<p class="x-lead">Slate is the production office in your pocket. Bring in the script, lay the shoot out on a stripboard, and get everyone to set on time.</p>
-<ul class="x-list"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><b>A stripboard.</b> Drag scenes onto days. Interior, exterior, day and night at a glance.</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><b>Every minute of the day.</b> Call times, meals, moves and wrap, worked out as you plan.</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><b>Call sheets and confirmations.</b> Email the call sheet, then tick people off as they reply.</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><b>Reports.</b> Shooting schedule, day out of days and contact list as PDFs, with productions synced through iCloud Drive.</span></li></ul>
-<a class="tf-btn x-btn-glass" href="/slate/#waitlist" style="align-self:flex-start;margin-top:6px">Join the Slate waitlist <span aria-hidden="true">→</span></a>
-</div>
-<div class="media tf-rv">
-<div class="x-tabs tabs" role="group" aria-label="Slate screens" data-views="slt"><button type="button" aria-pressed="true">Stripboard</button><button type="button" aria-pressed="false">Production</button><button type="button" aria-pressed="false">Shoot day</button><button type="button" aria-pressed="false">Call sheet</button><button type="button" aria-pressed="false">Confirmations</button></div>
-<div class="x-window"><div class="bar"><i></i><i></i><i></i><span>Low Tide — Slate</span></div><div class="scr"><div class="views" id="slt">
-<img class="on" src="/assets/slt-ipad-stripboard.webp" alt="Slate stripboard on iPad, with Low Tide's scenes laid out across shoot days">
-<img src="/assets/slt-ipad-overview.webp" alt="The Low Tide production overview in Slate on iPad" loading="lazy">
-<img src="/assets/slt-ipad-day.webp" alt="A shoot day in Slate on iPad, with the shooting schedule and cast and crew calls" loading="lazy">
-<img src="/assets/slt-ipad-callsheet.webp" alt="The day 1 call sheet for Low Tide in Slate on iPad" loading="lazy">
-<img src="/assets/slt-ipad-confirmations.webp" alt="Call sheet confirmations in Slate on iPad" loading="lazy">
-</div></div></div>
-<div class="x-phone"><img src="/assets/slt-iphone-day.webp" alt="A shoot day in Slate on iPhone" loading="lazy"></div>
-</div>
-</div>
-</section>
-
-<!-- WORK -->
-<section class="x-section">
 <div class="x-wrap">
-<div class="tf-rv" style="display:flex;flex-direction:column;gap:16px;max-width:720px"><span class="x-eyebrow"><i></i>Built for the set</span><h2 class="x-h2 x-grad">Made for how filmmakers actually work.</h2></div>
-<div class="x-bento" style="margin-top:44px">
-<div class="x-tile x-span3 tf-rv" style="min-height:180px"><span class="x-mono">Devices</span><h3>Mac, iPhone and iPad</h3><p>Write at your desk, check shots on the scout, and run the day from your phone.</p></div>
-<div class="x-tile x-span3 tf-rv" style="min-height:180px"><span class="x-mono">Privacy</span><h3>Your iCloud, your work</h3><p>Sync goes through your own iCloud account. There’s no TwinFlags server reading your scripts.</p></div>
-<div class="x-tile x-span3 tf-rv" style="min-height:180px"><span class="x-mono">Offline</span><h3>No account needed</h3><p>Download and start. Every app works offline, on a plane or on set.</p></div>
-<div class="x-tile x-span3 tf-rv" style="min-height:180px"><span class="x-h3 x-gold" style="font-size:44px;line-height:1">$0</span><h3>Free while we grow</h3><p>No trial, no catch. Tell us what to build next below.</p></div>
+<ol class="journey" start="4">
+<li class="j-step tf-rv"><div class="j-num">04</div><div class="j-body"><div class="j-app"><img src="/assets/frm-icon-indigo.webp" alt="">Frame</div><h3 class="x-h3">Build the shot list.</h3><p>Size, angle, movement, lens and duration for every shot, with your camera package set once. Share it as a shot book PDF the crew can read.</p><div class="j-hand"><span aria-hidden="true">↓</span>Scenes land on Slate’s stripboard</div></div><div class="j-media"><div class="x-window"><div class="bar"><i></i><i></i><i></i><span>Low Tide — Frame</span></div><div class="scr"><img src="/assets/frm-ipad-shot.webp" alt="Shot details for Low Tide in Frame on iPad" loading="lazy" style="display:block;width:100%"></div></div></div></li>
+<li class="j-step tf-rv"><div class="j-num">05</div><div class="j-body"><div class="j-app"><img src="/assets/slt-icon-amber.webp" alt="">Slate <span class="tf-badge" style="margin-left:6px">Coming soon</span></div><h3 class="x-h3">Schedule the days.</h3><p>Drag scenes onto shoot days on a stripboard: interior, exterior, day and night at a glance. Call times, meals, moves and wrap get worked out as you plan.</p></div><div class="j-media"><div class="x-window"><div class="bar"><i></i><i></i><i></i><span>Low Tide — Slate</span></div><div class="scr"><img src="/assets/slt-ipad-day.webp" alt="A shoot day for Low Tide in Slate on iPad" loading="lazy" style="display:block;width:100%"></div></div></div></li>
+<li class="j-step tf-rv"><div class="j-num">06</div><div class="j-body"><div class="j-app"><img src="/assets/slt-icon-amber.webp" alt="">Slate <span class="tf-badge" style="margin-left:6px">Coming soon</span></div><h3 class="x-h3">Send the call sheet.</h3><p>Email the call sheet, then tick people off as they reply. Everyone knows where to be for the first shot.</p></div><div class="j-media"><div class="x-window"><div class="bar"><i></i><i></i><i></i><span>Low Tide — Slate</span></div><div class="scr"><img src="/assets/slt-ipad-callsheet.webp" alt="The Low Tide call sheet in Slate on iPad" loading="lazy" style="display:block;width:100%"></div></div></div></li>
+</ol>
+<p class="tf-rv" style="margin:40px 0 0;color:#6A6B6C;font-size:14px;text-align:center">Each app also works on its own, with any Final Draft or Fountain script.</p>
+</div>
+</section>
+
+<section class="x-section" id="compare">
+<div class="x-wrap">
+<div class="x-head tf-rv"><span class="x-eyebrow"><i></i>Side by side</span><h2 class="x-h2 x-grad">What each app does.</h2></div>
+<div class="cmp tf-rv" role="region" aria-label="App comparison" tabindex="0"><table>
+<thead><tr><th></th><th scope="col"><img src="/assets/cel-icon-triv.webp" alt="">Screenwriting</th><th scope="col"><img src="/assets/frm-icon-indigo.webp" alt="">Frame</th><th scope="col"><img src="/assets/slt-icon-amber.webp" alt="">Slate</th></tr></thead><tbody>
+<tr><th scope="row">Status</th><td><span class="tf-badge live">Out now</span></td><td><span class="tf-badge live">Out now</span></td><td><span class="tf-badge">Coming soon</span></td></tr>
+<tr><th scope="row">For</th><td>Screenplays, characters, notes and research</td><td>Breakdowns, storyboards, shot lists and floor plans</td><td>Stripboards, shoot days, call sheets and reports</td></tr>
+<tr><th scope="row">Brings in</th><td>Final Draft and Fountain files</td><td>Your script from Screenwriting, Final Draft or Fountain</td><td>Scenes from Frame</td></tr>
+<tr><th scope="row">Sends out</th><td>PDF, Final Draft and Fountain</td><td>Shot book PDF for the crew</td><td>Call sheets by email; schedule, day out of days and contact list PDFs</td></tr>
+<tr><th scope="row">Keeps safe</th><td>Version history and Project Book backups</td><td>Camera package saved with the project</td><td>Confirmations tracked per person</td></tr>
+<tr><th scope="row">Syncs</th><td>Your own iCloud</td><td>Projects shared through iCloud</td><td>Productions synced through iCloud Drive</td></tr>
+<tr><th scope="row">Price</th><td>Free</td><td>Free</td><td>Free while we grow</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="x-section" id="faq">
+<div class="x-wrap faq-wrap">
+<div class="x-head tf-rv" style="text-align:left;align-items:flex-start"><span class="x-eyebrow"><i></i>Questions</span><h2 class="x-h2 x-grad">Good to know.</h2></div>
+<div class="faq tf-rv">
+<details><summary>Do I need all three apps?<span aria-hidden="true">+</span></summary><p>No. Each app works on its own, with any Final Draft or Fountain script. Together, each one picks up where the last one stops.</p></details>
+<details><summary>What does it cost?<span aria-hidden="true">+</span></summary><p>Nothing right now. The suite is free while we grow, with no trial and no catch.</p></details>
+<details><summary>Do I need an account?<span aria-hidden="true">+</span></summary><p>No. Download and start. Every app works offline, on a plane or on set.</p></details>
+<details><summary>Where do my scripts live?<span aria-hidden="true">+</span></summary><p>In your own iCloud account. There’s no TwinFlags server reading your scripts.</p></details>
+<details><summary>Which devices does it run on?<span aria-hidden="true">+</span></summary><p>Mac, iPhone and iPad. Write at your desk, check shots on the scout, and run the day from your phone.</p></details>
+<details><summary>When is Slate coming?<span aria-hidden="true">+</span></summary><p>Soon. <a href="/slate/" style="color:#F4F4F6;text-decoration:underline">Join the waitlist</a> to hear when it’s out.</p></details>
 </div>
 </div>
 </section>
 
-<!-- REQUEST -->
 <section class="x-section" id="request">
 <div class="x-wrap">
 <form class="x-tile req rv" id="reqForm" novalidate>
