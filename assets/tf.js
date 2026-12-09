@@ -193,7 +193,8 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    var tpl = document.getElementById('page');
+    var tpl = document.getElementById('page')
+    if (!tpl || !window.Component) { revealOnce(); return };
     var mount = document.getElementById('app');
     var C = window.Component;
     var comp = new C({});
