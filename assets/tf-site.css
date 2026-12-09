@@ -174,3 +174,8 @@ img,video{display:block;max-width:100%}
 .strip figure{background:linear-gradient(145deg,#141516,#0B0C0D) !important;border:1px solid rgba(255,255,255,.05) !important;box-shadow:-6px -6px 18px rgba(255,255,255,.02),10px 14px 30px rgba(0,0,0,.7),inset 1px 1px 0 rgba(255,255,255,.06) !important;border-radius:18px !important}
 .shot .views{border-radius:13px;overflow:hidden}
 @media (max-width:560px){.x-palette .q span:last-child,.x-palette a.row small{display:none}}
+/* Matched App Store buttons: same size, app icon, label, arrow */
+.x-appbtn{min-height:46px !important;padding:0 16px 0 8px !important;gap:10px !important;font-size:15px !important;border-radius:10px !important;width:292px;justify-content:flex-start}
+.x-appbtn>span{margin-left:auto;opacity:.6}
+.x-appic{width:30px;height:30px;border-radius:7px;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+@media (max-width:560px){.x-appbtn{width:100%;max-width:340px}}
