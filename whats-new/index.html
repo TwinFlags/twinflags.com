@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What’s New in the Celluloid Suite — TwinFlags</title>
+<meta name="description" content="Release notes for Celluloid: Screenwriting and Celluloid: Frame. Script versions with colored drafts, PDF import, shot list PDFs, floor plan icons and more.">
+<link rel="canonical" href="https://twinflags.com/whats-new/">
+<meta name="theme-color" content="#07080A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TwinFlags">
+<meta property="og:title" content="What’s New in the Celluloid Suite">
+<meta property="og:description" content="Release notes for Celluloid: Screenwriting and Celluloid: Frame. Script versions with colored drafts, PDF import, shot list PDFs, floor plan icons and more.">
+<meta property="og:url" content="https://twinflags.com/whats-new/">
+<meta property="og:image" content="https://twinflags.com/assets/og-suite.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="What’s New in the Celluloid Suite">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What’s New in the Celluloid Suite">
+<meta name="twitter:description" content="Release notes for Celluloid: Screenwriting and Celluloid: Frame. Script versions with colored drafts, PDF import, shot list PDFs, floor plan icons and more.">
+<meta name="twitter:image" content="https://twinflags.com/assets/og-suite.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tf-linear.css?v=20261209c">
+<link rel="stylesheet" href="/assets/tf-site.css?v=20261209c">
+<style>
+@keyframes tfIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.tf-in{animation:tfIn .8s cubic-bezier(.2,.7,.2,1) both}
+.rel{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(24px,5vw,64px);padding:48px 0;border-top:1px solid #242728}
+.rel:first-child{border-top:0;padding-top:0}
+.rel aside{display:flex;flex-direction:column;gap:12px;position:sticky;top:96px;align-self:start}
+.rel aside img{width:56px;height:56px;border-radius:13px;box-shadow:0 14px 30px -14px rgba(0,0,0,.9)}
+.rel aside .app{font-size:15px;color:#F4F4F6;font-weight:500}
+.rel aside .ver{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;color:#D2AE60}
+.rel aside .when{font-size:13px;color:#6A6B6C}
+.rel h2{margin:0 0 8px}
+.rel .sum{margin:0 0 24px;color:#9C9C9D;font-size:16px;line-height:1.6;max-width:620px}
+.chg{list-style:none;margin:0;padding:0;border-top:1px solid #1C1E1F}
+.chg li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid #1C1E1F;color:#9C9C9D;font-size:15px;line-height:1.55}
+.chg li b{color:#F4F4F6;font-weight:500}
+.tag{align-self:start;justify-self:start;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:6px;border:1px solid #242728;color:#CDCDCD}
+.tag.new{color:#D2AE60;border-color:rgba(210,174,96,.35);background:rgba(210,174,96,.06)}
+.tag.fix{color:#9C9C9D}
+@media (max-width:760px){.rel{grid-template-columns:minmax(0,1fr)}.rel aside{position:static;flex-direction:row;align-items:center;flex-wrap:wrap}.rel aside img{width:44px;height:44px;border-radius:11px}}
+</style>
+</head>
+<body>
+<header class="x-nav">
+<nav aria-label="Main">
+<a href="/" class="x-brand" aria-label="TwinFlags home"><svg height="22" viewBox="60 100 885 790" style="width:auto;display:block" aria-hidden="true"><g fill="#D2AE60"><rect x="470" y="110" width="48" height="770" rx="24"></rect><rect x="542" y="380" width="48" height="500" rx="24"></rect><path d="M452,150 L452,545 C410,425 290,340 70,292 C225,250 345,198 452,150 Z"></path><path d="M608,420 L608,690 C640,595 745,520 935,480 C805,463 700,448 608,420 Z"></path></g></svg><span>TwinFlags</span></a>
+<div class="x-links"><a class="tf-nl" href="/suite/">Celluloid Suite</a><a class="tf-nl" href="/manyways/">Project ManyWays</a></div>
+<a class="tf-btn x-btn-glass" href="/#download">Download</a>
+<button class="tf-burger" type="button" aria-label="Menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path class="l1" d="M3 6h14"/><path class="l2" d="M3 10h14"/><path class="l3" d="M3 14h14"/></svg></button>
+</nav>
+</header>
+
+<main>
+<section style="position:relative;padding:96px 0 0">
+<div class="x-stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="x-wrap" style="position:relative;z-index:1;text-align:center;display:flex;flex-direction:column;align-items:center">
+<span class="x-eyebrow tf-in"><i></i>Release notes</span>
+<h1 class="x-h1 x-grad tf-in" style="margin-top:18px;animation-delay:.08s">What’s new.</h1>
+<p class="x-lead tf-in" style="margin-top:22px;max-width:560px;animation-delay:.14s">The latest updates to the Celluloid Suite. Every update is free, like the apps.</p>
+</div>
+</section>
+
+<section class="x-section" style="padding-top:96px">
+<div class="x-wrap">
+<article class="rel" id="frame-1-1">
+<aside><img src="/assets/frm-icon-indigo.webp" alt=""><span class="app">Celluloid: Frame</span><span class="ver">Version 1.1</span><span class="when">December 2026</span><a class="tf-btn tf-primary" href="https://apps.apple.com/us/app/celluloid-frame/id6834674231" style="margin-top:6px">Get Frame <span aria-hidden="true">→</span></a></aside>
+<div><h2 class="x-h3">Shot lists you can hand to the crew.</h2><p class="sum">Frame 1.1 makes the paperwork look the part, and fixes the rough edges you told us about.</p>
+<ul class="chg">
+<li><span class="tag new">New</span><span><b>Shot list PDF.</b> Export the whole shot list as a clean PDF for the crew.</span></li>
+<li><span class="tag new">New</span><span><b>Your logo on exports.</b> Add a production logo and it appears on every PDF you share.</span></li>
+<li><span class="tag new">New</span><span><b>Floor plan icons.</b> Mark camera, lights and actors on a floor plan with proper icons.</span></li>
+<li><span class="tag ">Better</span><span><b>Script in Breakdown.</b> Read the scene’s script right inside Breakdown while you tag cast, props and locations.</span></li>
+<li><span class="tag ">Changed</span><span><b>Prep tab removed.</b> Everything it held now lives where you use it, so there’s one less place to look.</span></li>
+<li><span class="tag fix">Fixed</span><span><b>Locations with commas.</b> A location such as “Harbour Pier, Dawn” now stays one tag instead of splitting in two.</span></li>
+<li><span class="tag fix">Fixed</span><span><b>Text wrapping.</b> Long scene headings and notes now wrap properly instead of being cut off.</span></li>
+</ul></div>
+</article>
+<article class="rel" id="screenwriting-1-3">
+<aside><img src="/assets/cel-icon-triv.webp" alt=""><span class="app">Celluloid: Screenwriting</span><span class="ver">Version 1.3</span><span class="when">December 2026</span><a class="tf-btn tf-primary" href="https://apps.apple.com/us/app/celluloid-screenwriting/id6833719575" style="margin-top:6px">Get Screenwriting <span aria-hidden="true">→</span></a></aside>
+<div><h2 class="x-h3">Every draft, in color.</h2><p class="sum">Screenwriting 1.3 keeps every version of your script and gets out of the way while you write.</p>
+<ul class="chg">
+<li><span class="tag new">New</span><span><b>Script versions with colored drafts.</b> Save each draft as a version and follow the industry revision colors: blue, pink, yellow and on through the cycle.</span></li>
+<li><span class="tag new">New</span><span><b>PDF import.</b> Bring in a screenplay PDF and keep writing it as a real script.</span></li>
+<li><span class="tag ">Better</span><span><b>A cleaner look.</b> A quieter, simpler interface, with notes and research together and a cast list for your characters.</span></li>
+<li><span class="tag ">Better</span><span><b>Library at a glance.</b> Each project shows its latest draft, page count and when you last worked on it.</span></li>
+</ul></div>
+</article>
+<p style="margin:64px 0 0;text-align:center;color:#6A6B6C;font-size:14px">Want something in the next update? <a href="/suite/#request" style="color:#F4F4F6;text-decoration:underline">Request a feature</a>.</p>
+</div>
+</section>
+</main>
+
+<footer class="x-foot">
+<div class="in">
+<div class="brand"><b><svg height="18" viewBox="60 100 885 790" style="width:auto;display:block" aria-hidden="true"><g fill="#D2AE60"><rect x="470" y="110" width="48" height="770" rx="24"></rect><rect x="542" y="380" width="48" height="500" rx="24"></rect><path d="M452,150 L452,545 C410,425 290,340 70,292 C225,250 345,198 452,150 Z"></path><path d="M608,420 L608,690 C640,595 745,520 935,480 C805,463 700,448 608,420 Z"></path></g></svg>TwinFlags</b><p>The Celluloid Suite for filmmakers, and Project ManyWays, a TwinFlags nonprofit initiative.</p></div>
+<div><h4>Apps</h4><ul><li><a href="https://apps.apple.com/us/app/celluloid-screenwriting/id6833719575">Screenwriting</a></li><li><a href="https://apps.apple.com/us/app/celluloid-frame/id6834674231">Frame</a></li><li><a href="/slate/">Slate</a></li><li><a href="/suite/">Celluloid Suite</a></li><li><a href="/whats-new/">What’s new</a></li><li><a href="/manyways/">Project ManyWays</a></li></ul></div>
+<div><h4>Support</h4><ul><li><a href="https://twinflags.github.io/celluloid-support/">Screenwriting support</a></li><li><a href="https://twinflags.github.io/celluloid-support/frame/">Frame support</a></li><li><a href="https://twinflags.github.io/celluloid-support/slate/">Slate support</a></li><li><a href="/suite/#request">Request a feature</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="mailto:enderasthra@gmail.com">Contact</a></li><li><a href="https://twinflags.github.io/celluloid-support/privacy.html">Privacy policy</a></li></ul></div>
+</div>
+<div class="legal"><span>© 2026 TwinFlags</span><span><a href="https://twinflags.github.io/celluloid-support/privacy.html">Privacy</a> · <a href="https://twinflags.github.io/celluloid-support/">Support</a></span></div>
+</footer>
+
+<script>
+document.addEventListener('click',function(e){var b=e.target.closest('.tf-burger'),n=document.querySelector('nav[aria-label=Main]');if(!n)return;
+if(b){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Menu');return}
+if(n.classList.contains('open')&&(e.target.closest('nav a')||!e.target.closest('nav'))){n.classList.remove('open');var k=n.querySelector('.tf-burger');k.setAttribute('aria-expanded',false);k.setAttribute('aria-label','Menu')}});
+document.addEventListener('keydown',function(e){var n=document.querySelector('nav.open');if(e.key==='Escape'&&n){n.classList.remove('open');var k=n.querySelector('.tf-burger');k.setAttribute('aria-expanded',false);k.focus()}});
+</script>
+</body>
+</html>
