@@ -11,6 +11,7 @@
 | Path | Page |
 |---|---|
 | [`/`](https://twinflags.com/) (`index.html`) | Home: overview of TwinFlags and the Celluloid suite |
+| [`/celluloid/`](https://twinflags.com/celluloid/) | The Celluloid suite at a glance: the three apps, one screen each, with App Store links |
 | [`/suite/`](https://twinflags.com/suite/) | The Celluloid suite in depth: walkthrough, comparison, FAQ and feature requests |
 | [`/slate/`](https://twinflags.com/slate/) | Celluloid Slate, coming soon, with the waitlist |
 | [`/manyways/`](https://twinflags.com/manyways/) | Project ManyWays, a TwinFlags nonprofit initiative: accessible classroom tools for children with intellectual and developmental disabilities (coming soon) |
